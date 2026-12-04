@@ -12,27 +12,27 @@
 <meta content="Dapeng Liu" name="author">
 <meta content="Suresh Krishnan" name="author">
 <meta content="
-       This document defines the terminology and architecture for AI agent communications protocols over the Internet. It provides the foundational architectural elements for the Agent Communications Protocol (ACP) - also known as agentproto - a new protocol to be developed in the IETF. ACP enables communication between user agent clients and AI agents, between AI Agents and other AI Agents, or between AI Agents and tools. All three of these interaction patterns - and the many use cases therein - require a session-like protocol which handles lifecycle management, including creation, modification, deletion and so on - along with the exchange of input and output. These session-like associations can be extremely long lived - running for hours or even days - and span multiple IP hosts used by the both the principal and by the agent. They can also be highly intermittent with asynchronous responses. All of these mean a new type of protocol is needed. 
+       This document defines the terminology and architecture for AI agent communications protocols over the Internet. It provides the foundational architectural elements for the Agent Communications Protocol (ACP) - also known as agentproto - a new protocol to be developed in the IETF. ACP enables communication between user agent clients and AI agents, between AI Agents and other AI Agents, or between AI Agents and tools. All three of these interaction patterns - and the many use cases therein - require a session-like protocol which handles lifecycle management, including creation, modification, deletion and so on - along with the exchange of input and output. These session-like associations can be extremely long lived - running for hours or even days - and span multiple IP hosts used by both the principal and by the agent. They can also be highly intermittent with asynchronous responses. All of these mean a new type of protocol is needed. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="AI" name="keyword">
 <meta content="Agent Protocols" name="keyword">
 <meta content="Agentic" name="keyword">
 <meta content="draft-manyfolks-agentproto-arch-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.2
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-manyfolks-agentproto-arch.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1033,7 +1033,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1048,11 +1048,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">AgentProto Arch</td>
-<td class="right">October 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Rosenberg, et al.</td>
-<td class="center">Expires 2 May 2027</td>
+<td class="center">Expires 7 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1065,12 +1065,12 @@ svg {
 <dd class="internet-draft">draft-manyfolks-agentproto-arch-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-10-29" class="published">29 October 2026</time>
+<time datetime="2026-12-04" class="published">4 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-02">2 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-07">7 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1103,7 +1103,7 @@ svg {
 <h1 id="title">Architecture for AI Agent Communications on the Internet</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This document defines the terminology and architecture for AI agent communications protocols over the Internet. It provides the foundational architectural elements for the Agent Communications Protocol (ACP) - also known as agentproto - a new protocol to be developed in the IETF. ACP enables communication between user agent clients and AI agents, between AI Agents and other AI Agents, or between AI Agents and tools. All three of these interaction patterns - and the many use cases therein - require a session-like protocol which handles lifecycle management, including creation, modification, deletion and so on - along with the exchange of input and output. These session-like associations can be extremely long lived - running for hours or even days - and span multiple IP hosts used by the both the principal and by the agent. They can also be highly intermittent with asynchronous responses. All of these mean a new type of protocol is needed.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">This document defines the terminology and architecture for AI agent communications protocols over the Internet. It provides the foundational architectural elements for the Agent Communications Protocol (ACP) - also known as agentproto - a new protocol to be developed in the IETF. ACP enables communication between user agent clients and AI agents, between AI Agents and other AI Agents, or between AI Agents and tools. All three of these interaction patterns - and the many use cases therein - require a session-like protocol which handles lifecycle management, including creation, modification, deletion and so on - along with the exchange of input and output. These session-like associations can be extremely long lived - running for hours or even days - and span multiple IP hosts used by both the principal and by the agent. They can also be highly intermittent with asynchronous responses. All of these mean a new type of protocol is needed.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1139,7 +1139,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 2 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 7 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1255,7 +1255,7 @@ svg {
                     <p id="section-toc.1-1.6.2.1.2.1.1"><a href="#section-6.1.1" class="auto internal xref">6.1.1</a>.  <a href="#name-agentic-dialog-identifier-a" class="internal xref">Agentic Dialog Identifier and Correlation</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1.2.2">
-                    <p id="section-toc.1-1.6.2.1.2.2.1"><a href="#section-6.1.2" class="auto internal xref">6.1.2</a>.  <a href="#name-lifecyle" class="internal xref">Lifecyle</a></p>
+                    <p id="section-toc.1-1.6.2.1.2.2.1"><a href="#section-6.1.2" class="auto internal xref">6.1.2</a>.  <a href="#name-lifecycle" class="internal xref">Lifecycle</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1.2.3">
                     <p id="section-toc.1-1.6.2.1.2.3.1"><a href="#section-6.1.3" class="auto internal xref">6.1.3</a>.  <a href="#name-exchange" class="internal xref">Exchange</a></p>
@@ -1366,12 +1366,12 @@ svg {
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">The widespread usage of AI Agents on the Internet has introduced new forms of networked communications. User agent clients connect to AI agents running elswehere, AI agents communicate with other AI agents, and AI agents communicate with tools. All three of these interaction patterns - and the many use cases therein - require a session-like protocol which handles lifecycle management, including creation, modification, deletion and so on - along with the exchange of input and output. These session-like associations can be extremely long lived - running for hours or even days - and span multiple IP hosts used by the both the principal and by the agent. They can also be highly intermittent with asynchronous responses. All of these mean a new type of protocol is needed.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-1">The widespread usage of AI Agents on the Internet has introduced new forms of networked communications. User agent clients connect to AI agents running elsewhere, AI agents communicate with other AI agents, and AI agents communicate with tools. All three of these interaction patterns - and the many use cases therein - require a session-like protocol which handles lifecycle management, including creation, modification, deletion and so on - along with the exchange of input and output. These session-like associations can be extremely long lived - running for hours or even days - and span multiple IP hosts used by both the principal and by the agent. They can also be highly intermittent with asynchronous responses. All of these mean a new type of protocol is needed.<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">These differ from the type of sessions created by the Session Initiation Protocol (SIP) <span>[<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>, which are shorter lived and work between a single IP host for each participant.<a href="#section-1-2" class="pilcrow">¶</a></p>
-<p id="section-1-3">This document introduces concepts, terminology, reference architecture and protocol functional blocks for ACP, which manages agentic dialogs. An agentic dialog is defined as a session between two parties - a principal whose role is to provide input to, and receive output from, an agent - and the agent, which is running a process which has properties which are agentic in nature. The agentic properties that are relevant here are (1) conversational contuity, and (2) driven by natural language in each direction. These concepts are discussed in more detail in this document.<a href="#section-1-3" class="pilcrow">¶</a></p>
-<p id="section-1-4">This document breaks ACP down into three functional blocks - agentic dialog management, authorization and delegation, and identity management. As a session-like protocol, ACP rides ontop of transport protocols. This document identifies requirements of these transport protocols to aid in their selection.<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-3">This document introduces concepts, terminology, reference architecture and protocol functional blocks for ACP, which manages agentic dialogs. An agentic dialog is defined as a session between two parties - a principal whose role is to provide input to, and receive output from, an agent - and the agent, which is running a process which has properties which are agentic in nature. The agentic properties that are relevant here are (1) conversational continuity, and (2) driven by natural language in each direction. These concepts are discussed in more detail in this document.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">This document breaks ACP down into three functional blocks - agentic dialog management, authorization and delegation, and identity management. As a session-like protocol, ACP rides on top of transport protocols. This document identifies requirements of these transport protocols to aid in their selection.<a href="#section-1-4" class="pilcrow">¶</a></p>
 <p id="section-1-5">The use cases and requirements that drive this architecture are described in
-<span>[<a href="#I-D.agentic-ai-usecases-requirements" class="cite xref">I-D.agentic-ai-usecases-requirements</a>]</span> and <span>[<a href="#I-D.rosenberg-aiproto-framework" class="cite xref">I-D.rosenberg-aiproto-framework</a>]</span>. The wire formats and protocol elements of the agent communication protocol are outside the scope of this document. This document describes the the functional
+<span>[<a href="#I-D.agentic-ai-usecases-requirements" class="cite xref">I-D.agentic-ai-usecases-requirements</a>]</span> and <span>[<a href="#I-D.rosenberg-aiproto-framework" class="cite xref">I-D.rosenberg-aiproto-framework</a>]</span>. The wire formats and protocol elements of the agent communication protocol are outside the scope of this document. This document describes the functional
 decomposition of the reference architecture.<a href="#section-1-5" class="pilcrow">¶</a></p>
 <p id="section-1-6">MCP <span>[<a href="#MCP" class="cite xref">MCP</a>]</span> and A2A <span>[<a href="#A2A" class="cite xref">A2A</a>]</span> are application-layer protocols
 maintained by the Linux Foundation. They use IETF protocols such as HTTP,
@@ -1411,7 +1411,7 @@ The principal can be a human user (as in the user agent to AI agent case noted a
         <dd class="break"></dd>
 <dt id="section-2-1.9">Task:</dt>
         <dd style="margin-left: 1.5em" id="section-2-1.10">
-          <p id="section-2-1.10.1">A unit of work submitted by a principal to an agent, typically expressed through the input provided to the agent which describes the task to be done. In some agentic dialogs, the task may evolve throughout its lifetime. In other agent dialogs, such as that used for communications between an AI agent and a tool, there may be just one. In other agentic dialogs, there is no real notion of task - its just a conversation.<a href="#section-2-1.10.1" class="pilcrow">¶</a></p>
+          <p id="section-2-1.10.1">A unit of work submitted by a principal to an agent, typically expressed through the input provided to the agent which describes the task to be done. In some agentic dialogs, the task may evolve throughout its lifetime. In other agent dialogs, such as that used for communications between an AI agent and a tool, there may be just one. In other agentic dialogs, there is no real notion of task - it's just a conversation.<a href="#section-2-1.10.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 <dt id="section-2-1.11">Context:</dt>
@@ -1426,7 +1426,7 @@ The principal can be a human user (as in the user agent to AI agent case noted a
         <dd class="break"></dd>
 <dt id="section-2-1.15">Agentic Dialog:</dt>
         <dd style="margin-left: 1.5em" id="section-2-1.16">
-          <p id="section-2-1.16.1">An association between two parties - a principal whose role is to provide input to, and receive output from, an agent - and the agent, which is running a process which has properties which are agentic in nature and result in the maintenance of LLM context. The agentic properties that are relevant here are (1) conversational contuity, and (2) driven by natural language in each direction. An agentic dialog is associated with the LLM context it builds. ACP doesn't define how the agent maintains the LLM context; it merely allows for the establishment of an agentic dialog and exchange of data which allows the agent to do so.<a href="#section-2-1.16.1" class="pilcrow">¶</a></p>
+          <p id="section-2-1.16.1">An association between two parties - a principal whose role is to provide input to, and receive output from, an agent - and the agent, which is running a process which has properties which are agentic in nature and result in the maintenance of LLM context. The agentic properties that are relevant here are (1) conversational continuity, and (2) driven by natural language in each direction. An agentic dialog is associated with the LLM context it builds. ACP doesn't define how the agent maintains the LLM context; it merely allows for the establishment of an agentic dialog and exchange of data which allows the agent to do so.<a href="#section-2-1.16.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 <dt id="section-2-1.17">Input:</dt>
@@ -1451,7 +1451,7 @@ The principal can be a human user (as in the user agent to AI agent case noted a
         <dd class="break"></dd>
 <dt id="section-2-1.25">Progress:</dt>
         <dd style="margin-left: 1.5em" id="section-2-1.26">
-          <p id="section-2-1.26.1">This is the portion of the output that provides updates on work to the principal. This includes token counts, time elapsed, usage progress, and so on. Progress output is informational in nature, like information output, but it has the important distinction that it is not data the agent used to build its LLM context. As a result, it is almost aways generated by the agent harness and not the LLM itself.<a href="#section-2-1.26.1" class="pilcrow">¶</a></p>
+          <p id="section-2-1.26.1">This is the portion of the output that provides updates on work to the principal. This includes token counts, time elapsed, usage progress, and so on. Progress output is informational in nature, like information output, but it has the important distinction that it is not data the agent used to build its LLM context. As a result, it is almost always generated by the agent harness and not the LLM itself.<a href="#section-2-1.26.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 <dt id="section-2-1.27">Dialog Context:</dt>
@@ -1548,7 +1548,7 @@ A tool is not necessarily an AI agent. However, in some cases a tool can be sess
 <a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-user-agent-to-ai-agent" class="section-name selfRef">User Agent to AI Agent</a>
         </h3>
 <p id="section-3.1-1">In this interaction pattern, a human user (which we'll just refer to as a user) is sitting in front of a desktop application, mobile application, or web application providing a user interface for engaging with an AI agent. The AI agent runs elsewhere - on a server - different from the user agent. In this pattern, the user agent is really a "thin client" of sorts -  passing information from the user to the AI Agent, and passing information from the AI Agent to the user. This communications protocol would pass user messages, AI agent responses, meta-data like token usage, sub-agent spawns and completions, and so on. If the AI agent supports voice input and spoken output, the communications protocol would pass real-time voice information back and forth as well.  Basically - all of the information needed to render the UI.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
-<p id="section-3.1-2">If the user agent is a thick desktop application, the communications protocol is from the user's desktop to the AI agent on the server. In a mobile app, it is from their mobile app to the AI agent on the server. If the user agent is a web application, it is most likely from the web server to the the server on which the AI agent is running.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
+<p id="section-3.1-2">If the user agent is a thick desktop application, the communications protocol is from the user's desktop to the AI agent on the server. In a mobile app, it is from their mobile app to the AI agent on the server. If the user agent is a web application, it is most likely from the web server to the server on which the AI agent is running.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
 <p id="section-3.1-3">This interaction pattern is different from how desktop AI agents like Claude work today. Those have the AI agent running co-resident with the user interface. There is communications with a server elsewhere, but it takes the form of model invocation and tool invocation.<a href="#section-3.1-3" class="pilcrow">¶</a></p>
 <p id="section-3.1-4">When the vendor of the AI agent is the same as the vendor of the user agent, there is not necessarily a need for standardized protocols between them. However, standardized protocols can be helpful in cases when the user agent is an embedded device made by a different vendor than the one making AI agents. For example, consider a case where a user has a smart speaker (similar to Amazon Alexa). However, the smart speaker is made by one vendor (say, Bose, who makes such devices), and the desire is to allow the smart speaker to connect with AI agents made by many vendors - Anthropic, OpenAI, Google, or even B2B AI agents. In this kind of case, when the cardinality of AI agent vendors is high, there is a strong need for a standardized protocol here.<a href="#section-3.1-4" class="pilcrow">¶</a></p>
 </section>
@@ -1579,7 +1579,7 @@ A tool is not necessarily an AI agent. However, in some cases a tool can be sess
 <a href="#section-4" class="section-number selfRef">4. </a><a href="#name-core-concept-agentic-dialog" class="section-name selfRef">Core Concept: Agentic Dialog</a>
       </h2>
 <p id="section-4-1">When we look at all of the interaction patterns, there is a common theme which runs through all of them - the notion of a long-lived association between two entities, with a growing context window as the interaction progresses, with a defined start and eventual finish. That's a mouthful, so we propose a specific name for this - an agentic dialog.<a href="#section-4-1" class="pilcrow">¶</a></p>
-<p id="section-4-2">An agentic dialog is defined as an association between two parties - a principal whose role is to provide input to, and receive output from, an agent - and the agent, which is running a process which has properties which are agentic in nature. The agentic properties that are relevant here are (1) conversational contuity, and (2) driven by natural language in each direction.<a href="#section-4-2" class="pilcrow">¶</a></p>
+<p id="section-4-2">An agentic dialog is defined as an association between two parties - a principal whose role is to provide input to, and receive output from, an agent - and the agent, which is running a process which has properties which are agentic in nature. The agentic properties that are relevant here are (1) conversational continuity, and (2) driven by natural language in each direction.<a href="#section-4-2" class="pilcrow">¶</a></p>
 <p id="section-4-3">The principal can be a human user (as in the user agent to AI agent case noted above), but the principal can also be an AI agent - as in the A2A case. The agent is typically an AI Agent, but it could be another human,  with that human being receiving the input and providing output. In this way, the term "agent" defined here refers strictly to the role in the protocol, which can be fulfilled by a human agent, an AI agent, or even traditional software. Indeed, in the A2T case, the agent might be a piece of software which supports only a small amount of conversational capability.<a href="#section-4-3" class="pilcrow">¶</a></p>
 <p id="section-4-4">The agentic dialog is facilitated by a protocol, which runs between a client (acting on behalf of the principal) and a server (acting on behalf of the agent). These distinctions are important, because the protocol needs to communicate information which is sometimes relevant only to the client (such as an identifier for the agentic dialog), and sometimes information relevant only to the principal - such as the text that is communicated. This layering is similar to how other Internet protocols operate, e.g, email - which has distinct concepts of envelope (meant for the mail agent) and the body (relevant for the recipient).<a href="#section-4-4" class="pilcrow">¶</a></p>
 <div id="definitional-properties">
@@ -1704,7 +1704,7 @@ A tool is not necessarily an AI agent. However, in some cases a tool can be sess
           <h4 id="name-log-content-is-opaque-to-ac">
 <a href="#section-4.2.10" class="section-number selfRef">4.2.10. </a><a href="#name-log-content-is-opaque-to-ac" class="section-name selfRef">Log Content is Opaque to ACP</a>
           </h4>
-<p id="section-4.2.10-1">The actual text, image, or video that form the input and output that build up the log are not actually processed by ACP. To ACP, they are opaque. ACP only cares about the meta-data of each log entry - identifiers, timestamps, and so on - in order to support exchange, synchronization, recovery and rehydration. A good analogy is the RTP protocol <span>[<a href="#RFC3550" class="cite xref">RFC3550</a>]</span>, which doesn't care about the payloads it conveys - it just conveys them. The actual content matter to the agent - and more specifically - the LLM - which runs inference on it to comprehend and respond. ACP just wants to move the data around.<a href="#section-4.2.10-1" class="pilcrow">¶</a></p>
+<p id="section-4.2.10-1">The actual text, image, or video that form the input and output that build up the log are not actually processed by ACP. To ACP, they are opaque. ACP only cares about the meta-data of each log entry - identifiers, timestamps, and so on - in order to support exchange, synchronization, recovery and rehydration. A good analogy is the RTP protocol <span>[<a href="#RFC3550" class="cite xref">RFC3550</a>]</span>, which doesn't care about the payloads it conveys - it just conveys them. The actual content matters to the agent - and more specifically - the LLM - which runs inference on it to comprehend and respond. ACP just wants to move the data around.<a href="#section-4.2.10-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="output-isnt-just-the-response">
@@ -1718,7 +1718,7 @@ A tool is not necessarily an AI agent. However, in some cases a tool can be sess
               <p id="section-4.2.11-2.1.1">Responses: This is the output of the agent which needs to be rendered to the principal for them to make a decision on what to do next. Examples include text responses, like "I've booked that trip for you, do you need a car?", images - such as a photo of a hotel or a rendered image from an image-generation agent, real-time voice - used by live agents that interact with principals over real-time voice, common in contact center applications for example, real-time video - an emerging output modality used by agents that are represented by talking-heads, able to move their mouths, make facial expressions and so on. Of course, it also includes structured data - for example a JSON object or HTML page.<a href="#section-4.2.11-2.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4.2.11-2.2">
-              <p id="section-4.2.11-2.2.1">Information: This is the output of the agent which is useful for the principal to know, and is used by the agent as part of its LLM context - but is not necesarily essential for the principal to observe in order to determine their next input. Examples of this include tool calls, sub-agent invocations, and reasoning.<a href="#section-4.2.11-2.2.1" class="pilcrow">¶</a></p>
+              <p id="section-4.2.11-2.2.1">Information: This is the output of the agent which is useful for the principal to know, and is used by the agent as part of its LLM context - but is not necessarily essential for the principal to observe in order to determine their next input. Examples of this include tool calls, sub-agent invocations, and reasoning.<a href="#section-4.2.11-2.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4.2.11-2.3">
               <p id="section-4.2.11-2.3.1">Progress: Whereas information output is generated by the LLM and fed back into the agents internal context, progress is data generated by the harness and is useful to understand status. This includes token counts, turn durations, and costs.<a href="#section-4.2.11-2.3.1" class="pilcrow">¶</a></p>
@@ -1840,13 +1840,13 @@ association;<a href="#section-6.1.1-2.2.1" class="pilcrow">¶</a></p>
               <p id="section-6.1.1-2.3.1">be usable by an entity to link to distinct agentic dialogs, where one is triggered based on the other - for example, in sub-agent delegation.<a href="#section-6.1.1-2.3.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
-<p id="section-6.1.1-3">The dialog identifier should be a UUID, unique in space and time, and unguessable. Knowledge of an ADID provides no information whatsoever about the agentic dialog. Knowledge of he ADID is also insufficient for a client to connect to the server and access the agentic dialog in any way - the client must also authenticate itself, and be authorized for such access.<a href="#section-6.1.1-3" class="pilcrow">¶</a></p>
+<p id="section-6.1.1-3">The dialog identifier should be a UUID, unique in space and time, and unguessable. Knowledge of an ADID provides no information whatsoever about the agentic dialog. Knowledge of the ADID is also insufficient for a client to connect to the server and access the agentic dialog in any way - the client must also authenticate itself, and be authorized for such access.<a href="#section-6.1.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="lifecyle">
+<div id="lifecycle">
 <section id="section-6.1.2">
-          <h4 id="name-lifecyle">
-<a href="#section-6.1.2" class="section-number selfRef">6.1.2. </a><a href="#name-lifecyle" class="section-name selfRef">Lifecyle</a>
+          <h4 id="name-lifecycle">
+<a href="#section-6.1.2" class="section-number selfRef">6.1.2. </a><a href="#name-lifecycle" class="section-name selfRef">Lifecycle</a>
           </h4>
 <p id="section-6.1.2-1">ACP needs to perform lifecycle management, covering:<a href="#section-6.1.2-1" class="pilcrow">¶</a></p>
 <ul class="normal">
@@ -1857,7 +1857,7 @@ association;<a href="#section-6.1.1-2.2.1" class="pilcrow">¶</a></p>
               <p id="section-6.1.2-2.2.1">Termination: ending an agentic dialog such that it cannot be resumed<a href="#section-6.1.2-2.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-6.1.2-2.3">
-              <p id="section-6.1.2-2.3.1">Suspension: Pausing input or output, so that there no longer remains any active transport level connection for exchaning that input or output. Suspension could be time based, or explicitly triggered.<a href="#section-6.1.2-2.3.1" class="pilcrow">¶</a></p>
+              <p id="section-6.1.2-2.3.1">Suspension: Pausing input or output, so that there no longer remains any active transport level connection for exchaging that input or output. Suspension could be time based, or explicitly triggered.<a href="#section-6.1.2-2.3.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-6.1.2-2.4">
               <p id="section-6.1.2-2.4.1">Resumption: Resuming input or output, requiring (if needed) creation or modification of transport connections to convey the input or output. Resumption also requires protocol agreement on whether the client needs to replay prior input, or whether the server had already processed it.<a href="#section-6.1.2-2.4.1" class="pilcrow">¶</a></p>
@@ -1879,7 +1879,7 @@ association;<a href="#section-6.1.1-2.2.1" class="pilcrow">¶</a></p>
 <p id="section-6.1.3-1">ACP allows the principal, through the ACP client, to provide input to the agent, delivered via a server.<a href="#section-6.1.3-1" class="pilcrow">¶</a></p>
 <p id="section-6.1.3-2">The input constitutes many modalities, including voice, video, text (i.e., chat), images, and structured data. These modalities encompass both real-time (video and voice), and non-real-time (text, images, and structured data). In the case of A2A for example, the input might be a piece of text which describes the task to perform - a request to recognize an image, along with the image to recognize.<a href="#section-6.1.3-2" class="pilcrow">¶</a></p>
 <p id="section-6.1.3-3">ACP allows the principal to contribute input at any time, and the agent to provide output at any time.<a href="#section-6.1.3-3" class="pilcrow">¶</a></p>
-<p id="section-6.1.3-4">Output, like input, can constant all modalities. If a principal is providing input via real-time voice, the output might be real-time voice too. However, it can also include progress signaling, such as tool calls or skill loading, to be rendered on a UI.<a href="#section-6.1.3-4" class="pilcrow">¶</a></p>
+<p id="section-6.1.3-4">Output, like input, can contain all modalities. If a principal is providing input via real-time voice, the output might be real-time voice too. However, it can also include progress signaling, such as tool calls or skill loading, to be rendered on a UI.<a href="#section-6.1.3-4" class="pilcrow">¶</a></p>
 <p id="section-6.1.3-5">Not all agents and principals can handle all modalities. For this reason, ACP requires traditional negotiation capabilities, allowing them to be exchanged at the beginning of the agentic dialog.<a href="#section-6.1.3-5" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1956,7 +1956,7 @@ Principal --------------&gt; Delegating Agent --------------&gt; Delegated Agent
 
 </pre><a href="#section-6.2.1-5" class="pilcrow">¶</a>
 </div>
-<p id="section-6.2.1-6">ADID 167 refers to the agentic dialog between the principal and delegating agent. There is a separate agentic dialog, with ADID 293, between the delegating agent and the delegated agent. However, when the second agentic dialog is formed, the delegating agent provides the chain of prior ADIDs. In this case, there is just one - 167 - which refers to the agentic dialog which triggered it. THe delegating agent also conveys the identity of the principal on whose behalf they are operating, in this case it is the original principal.<a href="#section-6.2.1-6" class="pilcrow">¶</a></p>
+<p id="section-6.2.1-6">ADID 167 refers to the agentic dialog between the principal and delegating agent. There is a separate agentic dialog, with ADID 293, between the delegating agent and the delegated agent. However, when the second agentic dialog is formed, the delegating agent provides the chain of prior ADIDs. In this case, there is just one - 167 - which refers to the agentic dialog which triggered it. The delegating agent also conveys the identity of the principal on whose behalf they are operating, in this case it is the original principal.<a href="#section-6.2.1-6" class="pilcrow">¶</a></p>
 <p id="section-6.2.1-7">The constraints in <a href="#intent-execution" class="auto internal xref">Section 7.3</a> and <a href="#delegation-chain" class="auto internal xref">Section 7.4</a> apply: the
 authority passed at each hop is limited to the delegated task and is not
 broadened along the chain.<a href="#section-6.2.1-7" class="pilcrow">¶</a></p>
@@ -2072,7 +2072,7 @@ verifying it is outside the scope of this document.<a href="#section-7.5-1" clas
 <span class="break"></span><dl class="dlParallel" id="section-8.1-3">
           <dt id="section-8.1-3.1">Reliable ordered delivery:</dt>
           <dd style="margin-left: 1.5em" id="section-8.1-3.2">
-            <p id="section-8.1-3.2.1">Used for control messages, progess signaling, authorization checkpoints, non-real-time user input, and non-realtime user output. The transport substrate is required to guarantee in-order, lossless delivery for these message classes, and is required to isolate them from other traffic classes to avoid head-of-line blocking.<a href="#section-8.1-3.2.1" class="pilcrow">¶</a></p>
+            <p id="section-8.1-3.2.1">Used for control messages, progress signaling, authorization checkpoints, non-real-time user input, and non-realtime user output. The transport substrate is required to guarantee in-order, lossless delivery for these message classes, and is required to isolate them from other traffic classes to avoid head-of-line blocking.<a href="#section-8.1-3.2.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-8.1-3.3">Low-latency, loss-tolerant delivery:</dt>
@@ -2163,7 +2163,7 @@ identity; see <a href="#agent-identity" class="auto internal xref">Section 7.1</
       <h2 id="name-privacy-considerations">
 <a href="#section-11" class="section-number selfRef">11. </a><a href="#name-privacy-considerations" class="section-name selfRef">Privacy Considerations</a>
       </h2>
-<p id="section-11-1">The ADID is used to correlate together distinct agentic dialogs, when one of them triggers the next. This means entities which know the ADID could attempt to access dialog contexts they were not privvy to. The Agent Communication Protocol is expected to analyze
+<p id="section-11-1">The ADID is used to correlate together distinct agentic dialogs, when one of them triggers the next. This means entities which know the ADID could attempt to access dialog contexts they were not privy to. The Agent Communication Protocol is expected to analyze
 these risks and specify mitigations, such as limiting the scope and
 lifetime of dialog context identifiers.<a href="#section-11-1" class="pilcrow">¶</a></p>
 <p id="section-11-2">Agent identity information is sensitive, particularly in multi-domain
@@ -2224,7 +2224,7 @@ audit and enforce accountability where required.<a href="#section-11-2" class="p
 <dd class="break"></dd>
 <dt id="I-D.agentic-ai-usecases-requirements">[I-D.agentic-ai-usecases-requirements]</dt>
         <dd>
-<span class="refAuthor">Reddy.K, T.</span>, <span class="refAuthor">Sarker, Z.</span>, and <span class="refAuthor">K. Yao</span>, <span class="refTitle">"Agentic AI Use Cases and Requirements"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-agentic-ai-usecases-requirements-05</span>, <time datetime="2026-10-27" class="refDate">27 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-agentic-ai-usecases-requirements-05">https://datatracker.ietf.org/doc/html/draft-agentic-ai-usecases-requirements-05</a>&gt;</span>. </dd>
+<span class="refAuthor">Reddy.K, T.</span>, <span class="refAuthor">Sarker, Z.</span>, and <span class="refAuthor">K. Yao</span>, <span class="refTitle">"Agentic AI Use Cases and Requirements"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-agentic-ai-usecases-requirements-07</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-agentic-ai-usecases-requirements-07">https://datatracker.ietf.org/doc/html/draft-agentic-ai-usecases-requirements-07</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-oauth-identity-chaining">[I-D.ietf-oauth-identity-chaining]</dt>
         <dd>
@@ -2236,11 +2236,11 @@ audit and enforce accountability where required.<a href="#section-11-2" class="p
 <dd class="break"></dd>
 <dt id="I-D.ietf-wimse-aims">[I-D.ietf-wimse-aims]</dt>
         <dd>
-<span class="refAuthor">Kasselman, P.</span>, <span class="refAuthor">Lombardo, J.</span>, <span class="refAuthor">Rosomakho, Y.</span>, <span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">Steele, N.</span>, and <span class="refAuthor">A. Parecki</span>, <span class="refTitle">"AI Identity Management System"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-wimse-aims-00</span>, <time datetime="2026-09-15" class="refDate">15 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-00">https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-00</a>&gt;</span>. </dd>
+<span class="refAuthor">Kasselman, P.</span>, <span class="refAuthor">Lombardo, J.</span>, <span class="refAuthor">Rosomakho, Y.</span>, <span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">Steele, N.</span>, and <span class="refAuthor">A. Parecki</span>, <span class="refTitle">"AI Identity Management System"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-wimse-aims-01</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01">https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-wimse-workload-creds">[I-D.ietf-wimse-workload-creds]</dt>
         <dd>
-<span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">Salowey, J. A.</span>, <span class="refAuthor">Schwenkschuster, A.</span>, <span class="refAuthor">Sheffer, Y.</span>, and <span class="refAuthor">Y. Rosomakho</span>, <span class="refTitle">"WIMSE Workload Credentials"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-wimse-workload-creds-02</span>, <time datetime="2026-07-02" class="refDate">2 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-wimse-workload-creds-02">https://datatracker.ietf.org/doc/html/draft-ietf-wimse-workload-creds-02</a>&gt;</span>. </dd>
+<span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">Salowey, J. A.</span>, <span class="refAuthor">Schwenkschuster, A.</span>, <span class="refAuthor">Sheffer, Y.</span>, and <span class="refAuthor">Y. Rosomakho</span>, <span class="refTitle">"WIMSE Workload Credentials"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-wimse-workload-creds-03</span>, <time datetime="2026-10-30" class="refDate">30 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-wimse-workload-creds-03">https://datatracker.ietf.org/doc/html/draft-ietf-wimse-workload-creds-03</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.rosenberg-aiproto-a2t">[I-D.rosenberg-aiproto-a2t]</dt>
         <dd>

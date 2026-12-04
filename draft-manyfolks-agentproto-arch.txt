@@ -5,7 +5,7 @@
 Agent Communication Protocols                               J. Rosenberg
 Internet-Draft                                               jdrosen.net
 Intended status: Informational                                 Z. Sarker
-Expires: 2 May 2027                                             T. Reddy
+Expires: 7 June 2027                                            T. Reddy
                                                                    Nokia
                                                                   K. Yao
                                                             China Mobile
@@ -13,7 +13,7 @@ Expires: 2 May 2027                                             T. Reddy
                                                                  Alibaba
                                                              S. Krishnan
                                                                    Cisco
-                                                         29 October 2026
+                                                         4 December 2026
 
 
         Architecture for AI Agent Communications on the Internet
@@ -32,8 +32,8 @@ Abstract
    which handles lifecycle management, including creation, modification,
    deletion and so on - along with the exchange of input and output.
    These session-like associations can be extremely long lived - running
-   for hours or even days - and span multiple IP hosts used by the both
-   the principal and by the agent.  They can also be highly intermittent
+   for hours or even days - and span multiple IP hosts used by both the
+   principal and by the agent.  They can also be highly intermittent
    with asynchronous responses.  All of these mean a new type of
    protocol is needed.
 
@@ -68,7 +68,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 2 May 2027.
+   This Internet-Draft will expire on 7 June 2027.
 
 Copyright Notice
 
@@ -112,7 +112,7 @@ Table of Contents
    6.  Functional Decomposition
      6.1.  Agentic Dialog Management
        6.1.1.  Agentic Dialog Identifier and Correlation
-       6.1.2.  Lifecyle
+       6.1.2.  Lifecycle
        6.1.3.  Exchange
        6.1.4.  Recovery
        6.1.5.  Structured Error and Progress Signaling
@@ -146,16 +146,16 @@ Table of Contents
 
    The widespread usage of AI Agents on the Internet has introduced new
    forms of networked communications.  User agent clients connect to AI
-   agents running elswehere, AI agents communicate with other AI agents,
+   agents running elsewhere, AI agents communicate with other AI agents,
    and AI agents communicate with tools.  All three of these interaction
    patterns - and the many use cases therein - require a session-like
    protocol which handles lifecycle management, including creation,
    modification, deletion and so on - along with the exchange of input
    and output.  These session-like associations can be extremely long
    lived - running for hours or even days - and span multiple IP hosts
-   used by the both the principal and by the agent.  They can also be
-   highly intermittent with asynchronous responses.  All of these mean a
-   new type of protocol is needed.
+   used by both the principal and by the agent.  They can also be highly
+   intermittent with asynchronous responses.  All of these mean a new
+   type of protocol is needed.
 
    These differ from the type of sessions created by the Session
    Initiation Protocol (SIP) [RFC3261], which are shorter lived and work
@@ -168,21 +168,21 @@ Table of Contents
    receive output from, an agent - and the agent, which is running a
    process which has properties which are agentic in nature.  The
    agentic properties that are relevant here are (1) conversational
-   contuity, and (2) driven by natural language in each direction.
+   continuity, and (2) driven by natural language in each direction.
    These concepts are discussed in more detail in this document.
 
    This document breaks ACP down into three functional blocks - agentic
    dialog management, authorization and delegation, and identity
-   management.  As a session-like protocol, ACP rides ontop of transport
-   protocols.  This document identifies requirements of these transport
-   protocols to aid in their selection.
+   management.  As a session-like protocol, ACP rides on top of
+   transport protocols.  This document identifies requirements of these
+   transport protocols to aid in their selection.
 
    The use cases and requirements that drive this architecture are
    described in [I-D.agentic-ai-usecases-requirements] and
    [I-D.rosenberg-aiproto-framework].  The wire formats and protocol
    elements of the agent communication protocol are outside the scope of
-   this document.  This document describes the the functional
-   decomposition of the reference architecture.
+   this document.  This document describes the functional decomposition
+   of the reference architecture.
 
    MCP [MCP] and A2A [A2A] are application-layer protocols maintained by
    the Linux Foundation.  They use IETF protocols such as HTTP, OAuth
@@ -218,7 +218,7 @@ Table of Contents
       throughout its lifetime.  In other agent dialogs, such as that
       used for communications between an AI agent and a tool, there may
       be just one.  In other agentic dialogs, there is no real notion of
-      task - its just a conversation.
+      task - it's just a conversation.
 
    Context:  Context is central to the concept of AI Agents.  There are
       many definitions on the Internet.  Anthropic defines it as "the
@@ -236,7 +236,7 @@ Table of Contents
       agent - and the agent, which is running a process which has
       properties which are agentic in nature and result in the
       maintenance of LLM context.  The agentic properties that are
-      relevant here are (1) conversational contuity, and (2) driven by
+      relevant here are (1) conversational continuity, and (2) driven by
       natural language in each direction.  An agentic dialog is
       associated with the LLM context it builds.  ACP doesn't define how
       the agent maintains the LLM context; it merely allows for the
@@ -272,7 +272,7 @@ Table of Contents
       usage progress, and so on.  Progress output is informational in
       nature, like information output, but it has the important
       distinction that it is not data the agent used to build its LLM
-      context.  As a result, it is almost aways generated by the agent
+      context.  As a result, it is almost always generated by the agent
       harness and not the LLM itself.
 
    Dialog Context:  Dialog context refers to the state maintained by,
@@ -364,8 +364,7 @@ Table of Contents
    protocol is from the user's desktop to the AI agent on the server.
    In a mobile app, it is from their mobile app to the AI agent on the
    server.  If the user agent is a web application, it is most likely
-   from the web server to the the server on which the AI agent is
-   running.
+   from the web server to the server on which the AI agent is running.
 
    This interaction pattern is different from how desktop AI agents like
    Claude work today.  Those have the AI agent running co-resident with
@@ -429,8 +428,8 @@ Table of Contents
    a principal whose role is to provide input to, and receive output
    from, an agent - and the agent, which is running a process which has
    properties which are agentic in nature.  The agentic properties that
-   are relevant here are (1) conversational contuity, and (2) driven by
-   natural language in each direction.
+   are relevant here are (1) conversational continuity, and (2) driven
+   by natural language in each direction.
 
    The principal can be a human user (as in the user agent to AI agent
    case noted above), but the principal can also be an AI agent - as in
@@ -679,8 +678,8 @@ Table of Contents
    identifiers, timestamps, and so on - in order to support exchange,
    synchronization, recovery and rehydration.  A good analogy is the RTP
    protocol [RFC3550], which doesn't care about the payloads it conveys
-   - it just conveys them.  The actual content matter to the agent - and
-   more specifically - the LLM - which runs inference on it to
+   - it just conveys them.  The actual content matters to the agent -
+   and more specifically - the LLM - which runs inference on it to
    comprehend and respond.  ACP just wants to move the data around.
 
 4.2.11.  Output Isnt Just the Response
@@ -701,7 +700,7 @@ Table of Contents
 
    *  Information: This is the output of the agent which is useful for
       the principal to know, and is used by the agent as part of its LLM
-      context - but is not necesarily essential for the principal to
+      context - but is not necessarily essential for the principal to
       observe in order to determine their next input.  Examples of this
       include tool calls, sub-agent invocations, and reasoning.
 
@@ -843,12 +842,12 @@ Table of Contents
 
    The dialog identifier should be a UUID, unique in space and time, and
    unguessable.  Knowledge of an ADID provides no information whatsoever
-   about the agentic dialog.  Knowledge of he ADID is also insufficient
+   about the agentic dialog.  Knowledge of the ADID is also insufficient
    for a client to connect to the server and access the agentic dialog
    in any way - the client must also authenticate itself, and be
    authorized for such access.
 
-6.1.2.  Lifecyle
+6.1.2.  Lifecycle
 
    ACP needs to perform lifecycle management, covering:
 
@@ -858,7 +857,7 @@ Table of Contents
       resumed
 
    *  Suspension: Pausing input or output, so that there no longer
-      remains any active transport level connection for exchaning that
+      remains any active transport level connection for exchaging that
       input or output.  Suspension could be time based, or explicitly
       triggered.
 
@@ -904,7 +903,7 @@ Table of Contents
    ACP allows the principal to contribute input at any time, and the
    agent to provide output at any time.
 
-   Output, like input, can constant all modalities.  If a principal is
+   Output, like input, can contain all modalities.  If a principal is
    providing input via real-time voice, the output might be real-time
    voice too.  However, it can also include progress signaling, such as
    tool calls or skill loading, to be rendered on a UI.
@@ -1015,7 +1014,7 @@ Principal --------------> Delegating Agent --------------> Delegated Agent
    between the delegating agent and the delegated agent.  However, when
    the second agentic dialog is formed, the delegating agent provides
    the chain of prior ADIDs.  In this case, there is just one - 167 -
-   which refers to the agentic dialog which triggered it.  THe
+   which refers to the agentic dialog which triggered it.  The
    delegating agent also conveys the identity of the principal on whose
    behalf they are operating, in this case it is the original principal.
 
@@ -1157,7 +1156,7 @@ Principal --------------> Delegating Agent --------------> Delegated Agent
    Agent communication patterns fall into three broad delivery semantic
    classes, each with distinct transport properties:
 
-   Reliable ordered delivery:  Used for control messages, progess
+   Reliable ordered delivery:  Used for control messages, progress
       signaling, authorization checkpoints, non-real-time user input,
       and non-realtime user output.  The transport substrate is required
       to guarantee in-order, lossless delivery for these message
@@ -1269,7 +1268,7 @@ Principal --------------> Delegating Agent --------------> Delegated Agent
 
    The ADID is used to correlate together distinct agentic dialogs, when
    one of them triggers the next.  This means entities which know the
-   ADID could attempt to access dialog contexts they were not privvy to.
+   ADID could attempt to access dialog contexts they were not privy to.
    The Agent Communication Protocol is expected to analyze these risks
    and specify mitigations, such as limiting the scope and lifetime of
    dialog context identifiers.
@@ -1321,9 +1320,9 @@ Principal --------------> Delegating Agent --------------> Delegated Agent
    [I-D.agentic-ai-usecases-requirements]
               Reddy.K, T., Sarker, Z., and K. Yao, "Agentic AI Use Cases
               and Requirements", Work in Progress, Internet-Draft,
-              draft-agentic-ai-usecases-requirements-05, 27 October
+              draft-agentic-ai-usecases-requirements-07, 2 November
               2026, <https://datatracker.ietf.org/doc/html/draft-
-              agentic-ai-usecases-requirements-05>.
+              agentic-ai-usecases-requirements-07>.
 
    [I-D.ietf-oauth-identity-chaining]
               Schwenkschuster, A., Kasselman, P., Burgin, K., Jenkins,
@@ -1344,17 +1343,17 @@ Principal --------------> Delegating Agent --------------> Delegated Agent
               Kasselman, P., Lombardo, J., Rosomakho, Y., Campbell, B.,
               Steele, N., and A. Parecki, "AI Identity Management
               System", Work in Progress, Internet-Draft, draft-ietf-
-              wimse-aims-00, 15 September 2026,
+              wimse-aims-01, 2 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-wimse-
-              aims-00>.
+              aims-01>.
 
    [I-D.ietf-wimse-workload-creds]
               Campbell, B., Salowey, J. A., Schwenkschuster, A.,
               Sheffer, Y., and Y. Rosomakho, "WIMSE Workload
               Credentials", Work in Progress, Internet-Draft, draft-
-              ietf-wimse-workload-creds-02, 2 July 2026,
+              ietf-wimse-workload-creds-03, 30 October 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-wimse-
-              workload-creds-02>.
+              workload-creds-03>.
 
    [I-D.rosenberg-aiproto-a2t]
               Rosenberg, J. and P. White, "AI Agent to Tool (A2T)
