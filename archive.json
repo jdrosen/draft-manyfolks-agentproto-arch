@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-17T07:25:16.239930+00:00",
+  "timestamp": "2026-12-06T06:50:36.679064+00:00",
   "repo": "jdrosen/draft-manyfolks-agentproto-arch",
   "labels": [
     {
@@ -763,26 +763,42 @@
       "id": "PR_kwDOVH3jXs8AAAABLwiNlQ",
       "title": "Typo fixes",
       "url": "https://github.com/jdrosen/draft-manyfolks-agentproto-arch/pull/24",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "zaheduzzaman",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "",
       "createdAt": "2026-10-30T12:06:14Z",
-      "updatedAt": "2026-10-30T12:06:14Z",
+      "updatedAt": "2026-12-04T07:57:47Z",
       "baseRepository": "jdrosen/draft-manyfolks-agentproto-arch",
       "baseRefName": "main",
       "baseRefOid": "5a0a4251ac14bc62abebe8ece2f3304eb6163d70",
       "headRepository": "jdrosen/draft-manyfolks-agentproto-arch",
       "headRefName": "zaheduzzaman-patch-2",
       "headRefOid": "f5efbebeb0f4a399084d9ae3012252ecf242161f",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-04T07:57:47Z",
+      "mergedAt": "2026-12-04T07:57:47Z",
+      "mergedBy": "tireddy2",
+      "mergeCommit": {
+        "oid": "5e50019dbacff09d61bb4458ac221f843ab3c38f"
+      },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOVH3jXs8AAAABcK3Mlw",
+          "commit": {
+            "abbreviatedOid": "f5efbeb"
+          },
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-04T07:57:39Z",
+          "updatedAt": "2026-12-04T07:57:39Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
