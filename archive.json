@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T06:50:36.679064+00:00",
+  "timestamp": "2026-12-08T10:31:20.880082+00:00",
   "repo": "jdrosen/draft-manyfolks-agentproto-arch",
   "labels": [
     {
@@ -799,6 +799,32 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 26,
+      "id": "PR_kwDOVH3jXs8AAAABU2etEw",
+      "title": "Architectural extensions and clarifications for ACP",
+      "url": "https://github.com/jdrosen/draft-manyfolks-agentproto-arch/pull/26",
+      "state": "OPEN",
+      "author": "HeshamGmoussa",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "This PR proposes a set of complementary architectural additions and clarifications:\n\n- Clarify the relationship between tasks and agentic dialogs.\n\n- Clarify ADID semantics and Dialog Context persistence.\n\n- Generalize delegation-based correlation through typed dialog relationships.\n\n- Introduce Activities and Interaction Waves to support correlation independently of delegation ancestry.\n\n- Accommodate optional shared multi-party dialogs while preserving the existing pairwise interaction model.\n\nThese contributions build upon the existing architectural foundations without changing the baseline ACP interaction model or introducing additional mandatory protocol mechanisms for initial interoperability.\n\nThe proposed concepts are complementary but independently applicable, with their specific protocol realization left to protocol design.",
+      "createdAt": "2026-12-07T15:13:54Z",
+      "updatedAt": "2026-12-07T15:13:54Z",
+      "baseRepository": "jdrosen/draft-manyfolks-agentproto-arch",
+      "baseRefName": "main",
+      "baseRefOid": "5e50019dbacff09d61bb4458ac221f843ab3c38f",
+      "headRepository": "HeshamGmoussa/draft-manyfolks-agentproto-arch",
+      "headRefName": "architecture-extensions",
+      "headRefOid": "5e60ced713b1d0a446ce4f1ab61b7729f166cf88",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
