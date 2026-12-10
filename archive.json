@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T10:31:20.880082+00:00",
+  "timestamp": "2026-12-10T13:56:13.914567+00:00",
   "repo": "jdrosen/draft-manyfolks-agentproto-arch",
   "labels": [
     {
@@ -812,7 +812,7 @@
       "labels": [],
       "body": "This PR proposes a set of complementary architectural additions and clarifications:\n\n- Clarify the relationship between tasks and agentic dialogs.\n\n- Clarify ADID semantics and Dialog Context persistence.\n\n- Generalize delegation-based correlation through typed dialog relationships.\n\n- Introduce Activities and Interaction Waves to support correlation independently of delegation ancestry.\n\n- Accommodate optional shared multi-party dialogs while preserving the existing pairwise interaction model.\n\nThese contributions build upon the existing architectural foundations without changing the baseline ACP interaction model or introducing additional mandatory protocol mechanisms for initial interoperability.\n\nThe proposed concepts are complementary but independently applicable, with their specific protocol realization left to protocol design.",
       "createdAt": "2026-12-07T15:13:54Z",
-      "updatedAt": "2026-12-07T15:13:54Z",
+      "updatedAt": "2026-12-09T15:24:22Z",
       "baseRepository": "jdrosen/draft-manyfolks-agentproto-arch",
       "baseRefName": "main",
       "baseRefOid": "5e50019dbacff09d61bb4458ac221f843ab3c38f",
@@ -823,7 +823,15 @@
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
-      "comments": [],
+      "comments": [
+        {
+          "author": "zaheduzzaman",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks for the PR.. I am still not sure if we the 'activity' correlation if define activity as Local and selective. I can perhaps see for explaining logical relation of the related dialogs we can introduce the concept of activity , but that would not need activity identifiers and wire format for that. \r\n\r\nI would say the activity need more considerations beyond the dialog and more motivation to introduce that.",
+          "createdAt": "2026-12-09T08:23:05Z",
+          "updatedAt": "2026-12-09T08:23:05Z"
+        }
+      ],
       "reviews": []
     }
   ]
