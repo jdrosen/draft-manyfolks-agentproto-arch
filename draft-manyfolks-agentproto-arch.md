@@ -277,21 +277,6 @@ Multi-party interaction can be realized through a set of correlated
 pairwise ACP dialogs. In this approach, a participant maintains
 independent dialogs with other participants and correlates them locally.
 
-For example, a bank agent engages a mortgage specialist and an insurer
-through separate dialogs while maintaining a dialog with the customer.
-The customer sees a single conversation, while each specialist sees
-its own pairwise dialog. The bank agent maintains the correlation.
-
-~~~
-                                  (ACP)
-          (ACP)                 +-- D2 -- Mortgage specialist
-Customer -- D1 -- Bank agent --+
-                              +-- D3 -- Insurer
-                                (ACP) 
-           Local correlation at Bank Agent: D1, D2, D3
-~~~
-{: #fig-pairwise-dialogs title="Correlated pairwise dialogs"}
-
 Alternatively, multi-party interaction may be realized through a shared
 multi-party dialog, in which participants share a common logical dialog
 identity. Participants can join or leave an existing dialog, obtain
@@ -300,10 +285,10 @@ permissions, subject to applicable authorization policies.
 
 ~~~
 ACP
-+------------------- Shared Dialog D4 -------------------+
-|                             +-- Mortgage specialist    |
-| Customer ----- Bank agent --+                          |
-|                             +-- Insurer                |
++----------------- Shared logical Dialog ----------------+
+|                             +---- ACP ---- agent 2     |
+| Principal --ACP-- agent 1 --+                          |
+|                             +---- ACP ----agent 3      |
 +--------------------------------------------------------+
 ~~~
 {: #fig-multiparty-dialog title="Shared multi-party dialog"}
