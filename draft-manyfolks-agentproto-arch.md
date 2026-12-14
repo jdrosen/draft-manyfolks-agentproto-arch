@@ -375,6 +375,20 @@ The output has three distinct elements:
 
 It is important to note that a piece of output in the dialog context is not necessarily exactly the same as what the agent adds to LLM context. For example, the agent may apply obfuscation to sensitive tool call results. Or, it may simplify the tool call output to facilitate comprehension by the principal, by omitting unimportant fields (a trace ID for example).
 
+### Multi-Party Interaction {#multi-party}
+
+This architecture describes agentic dialog: a two-party association between a principal and an agent, with a 1:1 dialog context and Agentic Dialog Identifier (ADID).
+
+However, the architecture supports richer topologies by cascading multiple independent agentic dialogs. Each hop is a full ACP instance (client–server, distinct dialog context, distinct ADID). Logical multi-party behavior appears when one participant acts as principal in one dialog and as delegating agent in others, and correlates those dialogs locally—routing input and output, merging or filtering views of dialog context, and coordinating lifecycle across hops.
+
+Cross-dialog linkage uses ADID chains when one dialog triggers another, plus delegation metadata (prior ADIDs, original principal identity) from Sections 6.1–6.2. Authority stays scoped per hop; cancellation and interruption propagate in multi-hop deployments as in Section 6.1.6.
+
+```
+        (ACP)              (ACP)
+P -- ADID:D1 -- Coordinator --+-- ADID:D2 -- Peer B
+                               +-- ADID:D3 -- Peer C
+{: #fig-cascaded-dialogs title="Correlated cascaded agentic dialogs"}
+```
 
 
 # Network Architecture Diagram {#network-arch}
