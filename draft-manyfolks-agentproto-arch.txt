@@ -5,7 +5,7 @@
 Agent Communication Protocols                               J. Rosenberg
 Internet-Draft                                               jdrosen.net
 Intended status: Informational                                 Z. Sarker
-Expires: 7 June 2027                                            T. Reddy
+Expires: 18 June 2027                                           T. Reddy
                                                                    Nokia
                                                                   K. Yao
                                                             China Mobile
@@ -13,7 +13,10 @@ Expires: 7 June 2027                                            T. Reddy
                                                                  Alibaba
                                                              S. Krishnan
                                                                    Cisco
-                                                         4 December 2026
+                                                               H. Moussa
+                                                             A. Akhavain
+                                                           Huawei Canada
+                                                        15 December 2026
 
 
         Architecture for AI Agent Communications on the Internet
@@ -68,7 +71,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 June 2027.
+   This Internet-Draft will expire on 18 June 2027.
 
 Copyright Notice
 
@@ -112,15 +115,16 @@ Table of Contents
    6.  Functional Decomposition
      6.1.  Agentic Dialog Management
        6.1.1.  Agentic Dialog Identifier and Correlation
-       6.1.2.  Lifecycle
-       6.1.3.  Exchange
-       6.1.4.  Recovery
-       6.1.5.  Structured Error and Progress Signaling
-       6.1.6.  Cancellation and Interruption
-     6.2.  Authorization and Delegation
-       6.2.1.  Delegation
-     6.3.  Identity Management
-       6.3.1.  Identity Roles
+       6.1.2.  Typed Dialog Relationships
+       6.1.3.  Lifecycle
+       6.1.4.  Exchange
+       6.1.5.  Recovery
+       6.1.6.  Structured Error and Progress Signaling
+       6.1.7.  Cancellation and Interruption
+     6.2.  Delegation
+     6.3.  Multi-party Interaction
+     6.4.  Identity Management
+       6.4.1.  Identity Roles
    7.  Security
      7.1.  Agent Identity
      7.2.  Channel Protection
@@ -218,7 +222,8 @@ Table of Contents
       throughout its lifetime.  In other agent dialogs, such as that
       used for communications between an AI agent and a tool, there may
       be just one.  In other agentic dialogs, there is no real notion of
-      task - it's just a conversation.
+      task - it's just a conversation.  An agentic dialog may therefore
+      contain zero or more tasks.
 
    Context:  Context is central to the concept of AI Agents.  There are
       many definitions on the Internet.  Anthropic defines it as "the
@@ -282,13 +287,14 @@ Table of Contents
       data is the set of information that is required for the operation
       of the protocol itself, and includes protocol identifiers (such as
       the Agentic Dialog Identifier (ADID)), the identity of the
-      principal, identities of the principals in any delegation chain,
-      the URI for the agent, supported modalities, start time, and so
-      on.  The log is the append-only collection of the inputs provided
-      by the principal, the outputs provided by the agent (inclusive of
-      response, information and progress output).  The log includes data
-      across all modalities, including real-time voice and video, along
-      with text, images and structured data.
+      principal, typed relationships to other dialogs, identities of the
+      principals in any delegation chain, the URI for the agent,
+      supported modalities, start time, and so on.  The log is the
+      append-only collection of the inputs provided by the principal,
+      the outputs provided by the agent (inclusive of response,
+      information and progress output).  The log includes data across
+      all modalities, including real-time voice and video, along with
+      text, images and structured data.
 
    Log:  The portion of the dialog context that is the append-only
       sequence of input from the principal and output (response,
@@ -315,6 +321,14 @@ Table of Contents
    Delegation:  The act of an AI agent requesting another AI agent to
       execute a task on its behalf.
 
+   Typed Relationship:  A directed association between agentic dialogs,
+      recorded by a participant, that identifies how they relate.  A
+      typed relationship identifies the ADIDs of the related dialogs and
+      a relationship type, and may include the identity of the party on
+      whose behalf the delegating dialog acts.  It is correlation
+      metadata and does not itself confer authorization or prove that a
+      delegation occurred.
+
    Tool:  A service invoked by an AI agent to retrieve data or perform
       operations.  A tool is not necessarily an AI agent.  However, in
       some cases a tool can be session-oriented in nature.
@@ -336,7 +350,7 @@ Table of Contents
           v
    +-------------+        +--------+
    |  Agent (A)  |------->|  Tool  |
-   +------+------+ (ACP.  +--------+
+   +------+------+ (ACP,  +--------+
      (ACP)|         other)
           V
    +-------------+        +--------+
@@ -431,6 +445,10 @@ Table of Contents
    are relevant here are (1) conversational continuity, and (2) driven
    by natural language in each direction.
 
+   A dialog may involve zero or more tasks.  A task is not a protocol
+   object that must exist for every dialog; it is a descriptive unit of
+   work that may be explicit, evolving, or absent.
+
    The principal can be a human user (as in the user agent to AI agent
    case noted above), but the principal can also be an AI agent - as in
    the A2A case.  The agent is typically an AI Agent, but it could be
@@ -451,6 +469,13 @@ Table of Contents
    Internet protocols operate, e.g, email - which has distinct concepts
    of envelope (meant for the mail agent) and the body (relevant for the
    recipient).
+
+   The pairwise agentic dialog is the baseline model used throughout
+   this document.  Unless otherwise stated, the definitions,
+   architectural properties, and functional decomposition described
+   herein apply to this model.  These descriptions do not preclude
+   optional support for shared multi-party dialogs, as discussed in
+   Section 6.3.
 
 4.1.  Definitional Properties
 
@@ -762,10 +787,10 @@ Table of Contents
    cascading together multiple independent agentic dialogs.  For
    example, a user might connect to a an agent for banking, and that
    agent connects to a second agent for a mortgage quote.  In this case,
-   there are two distinct agentic dialogs, two unrelated instances of
-   ACP.  They are connected only through delegated identities and the
-   chain of dialog context identifiers that are passed from one to the
-   other.
+   there are two distinct agentic dialogs, two independent instances of
+   ACP.  They are correlated through delegated identities, the chain of
+   dialog context identifiers passed from one to the other, and the
+   correlation mechanisms described in this document.
 
    The clients and servers exist on IP hosts.  The agent in the picture
    is conceptual in nature, and is not an IP host.  It might be a human,
@@ -847,7 +872,66 @@ Table of Contents
    in any way - the client must also authenticate itself, and be
    authorized for such access.
 
-6.1.2.  Lifecycle
+   The ADID provides a persistent reference to the agentic dialog and
+   its associated Dialog Context instance.  The Dialog Context,
+   including its identity, correlation, and delegation metadata, is
+   maintained independently of individual transport connections and
+   server instances to support dialog continuity and recovery.  The
+   mechanisms for storing, locating, and recovering Dialog Context are
+   implementation-specific.  Knowledge of an ADID does not imply
+   authorization to access or modify the associated Dialog Context.
+
+6.1.2.  Typed Dialog Relationships
+
+   Independently maintained agentic dialogs may be correlated for
+   different purposes.  A typed relationship is a directed association
+   between distinct dialogs, identified by their respective ADIDs and
+   labeled with a relationship type.  Such relationships may be
+   maintained as part of the Dialog Context metadata and selectively
+   disclosed.
+
+   The ADID-Delegation-Chain described in Section 6.2 represents one
+   form of typed correlation, expressing a sequence of delegated-from
+   relationships.  The immediate relationship associates a delegated
+   dialog with the dialog from which the delegation originated, while
+   the associated principal identity and authorization semantics remain
+   as defined in the delegation mechanism.
+
+   Other potential relationship types include:
+
+   *  continuation-of: the dialog continues the work of the referenced
+      dialog, for example after a handoff.  It does not by itself assert
+      termination of the referenced dialog.
+
+   *  replaces: the dialog supersedes the referenced dialog in
+      fulfilling a particular purpose.
+
+   *  aggregated-from: the dialog combines results from several
+      referenced dialogs.
+
+   A typed relationship is correlation metadata.  It does not establish
+   authority, prove that a delegation occurred, or grant access to the
+   referenced dialog.  Authority continues to be established by
+   credentials and the constraints in Section 6.2 and Section 7.4.
+   Possession of a relationship does not authorize resolution of another
+   dialog's context.
+
+   D1: principal <-> delegating agent       ADID: 167
+   D2: delegating agent <-> delegated agent ADID: 293
+
+   D2 metadata:
+     delegated-from: 167
+     on-behalf-of: Principal
+
+   Potential extension examples (asserted independently):
+     continuation-of: 167
+     replaces: 167
+     aggregated-from: 167, 168
+
+   The additional relationship types are illustrative and are not
+   required for initial ACP interoperability.
+
+6.1.3.  Lifecycle
 
    ACP needs to perform lifecycle management, covering:
 
@@ -888,7 +972,7 @@ Table of Contents
    they preserve transport and cryptographic state, not agentic dialog
    state.
 
-6.1.3.  Exchange
+6.1.4.  Exchange
 
    ACP allows the principal, through the ACP client, to provide input to
    the agent, delivered via a server.
@@ -912,7 +996,7 @@ Table of Contents
    reason, ACP requires traditional negotiation capabilities, allowing
    them to be exchanged at the beginning of the agentic dialog.
 
-6.1.4.  Recovery
+6.1.5.  Recovery
 
    As noted in {#network-arch}, ACP needs to handle the fact that the
    agentic dialog can work even when the client and the server move
@@ -930,7 +1014,7 @@ Table of Contents
    input or output which had been sent or received but not yet made it
    to any local databases used for storage.
 
-6.1.5.  Structured Error and Progress Signaling
+6.1.6.  Structured Error and Progress Signaling
 
    ACP is required to carry more than the final output of the agent in
    each turn.  It is required to also convey incremental output,
@@ -945,7 +1029,7 @@ Table of Contents
    required to ensure that terminal error or cancellation signals are
    not silently lost if an ordinary data stream fails.
 
-6.1.6.  Cancellation and Interruption
+6.1.7.  Cancellation and Interruption
 
    Agent execution may be interrupted by user/principal action, policy
    enforcement, higher-priority work, loss of authorization, or
@@ -961,21 +1045,10 @@ Table of Contents
    predictably so that dependent subtasks do not continue after
    withdrawal of the parent task.
 
-6.2.  Authorization and Delegation
+6.2.  Delegation
 
-   Authorization and Delegation determines whether a principal is
-   permitted to act within an agentic dialog and on whose behalf.  This
-   sub-block does not define an authorization mechanism.  It identifies
-   the functions and the information that the Agent Communication
-   Protocol needs to associate with a dialog so that existing
-   authorization mechanisms can be applied at the points where they
-   matter.
-
-   ACP relies on objects defined by other standards to convey
-   authorization and identities.  In this way, it is extensible and
-   modular to evolving work in this area in the OAuth working group.
-
-6.2.1.  Delegation
+   Delegation is one of the two main ways that ACP can support complex
+   topologies involving multiple AI Agents.
 
    Delegation is an act between participants, not a property of a
    transport connection.  The architecture distinguishes three roles:
@@ -1018,11 +1091,82 @@ Principal --------------> Delegating Agent --------------> Delegated Agent
    delegating agent also conveys the identity of the principal on whose
    behalf they are operating, in this case it is the original principal.
 
+   The ADID-Delegation-Chain represents a specific form of typed dialog
+   correlation, as described in Section 6.1.2.
+
    The constraints in Section 7.3 and Section 7.4 apply: the authority
    passed at each hop is limited to the delegated task and is not
    broadened along the chain.
 
-6.3.  Identity Management
+6.3.  Multi-party Interaction
+
+   Multi-party Interactions are ones in which - like delegation - there
+   are multiple participants.  In delegation topologies, there is no
+   sharing of LLM context between participants.  In multi-party
+   interactions however, there is sharing of context between
+   participants.  One can think of this like a "conference call" of
+   sorts.  Each participant is contributing input to an agent, and the
+   agent is combining the inputs across each participant to generate a
+   single shared LLM context.  Similarly, as the LLM generates output,
+   that output is distributed to each participant.
+
+   A canonical example of a multiparty interaction is one in which two
+   friends are discussing making a dining reservation by talking to a
+   dining reservation agent.  Each is accessing this agent through their
+   own computer, each running their own user agent.  Each of them are
+   able to type input to the shared AI Agent.  An interaction log might
+   look something like this:
+
+   Alice: Are there any good Thai places open tomorrow?
+   AI Agent: Yes, Kala Thai and Bangkok Bistro are both open.
+   Bob: I don't like Bangkok Bistro.
+   Alice: Me either.
+   AI Agent: OK, shall I then book Kala Thai for two tomorrow?
+
+   This log would need to be visible to both Alice and Bob on their user
+   agents.
+
+   To support this, there needs to be a notion of a shared logical
+   dialog:
+
+   +--------- Shared logical Dialog ----------+
+   |           +---- ACP ---- Principal 1     |
+   | Agent 1 --+                              |
+   |           +---- ACP ---- Principal 2     |
+   +------------------------------------------+
+
+                    Figure 1: Shared multi-party dialog
+
+   Participants share this common logical dialog identity.  Participants
+   can join or leave an existing shared logical dialog, obtain access to
+   authorized dialog context, and exercise scoped management
+   permissions, subject to applicable authorization policies.
+
+   Each participant in the shared logical dialog would typically see all
+   of the input from the other participants (e.g., in the example above,
+   Alice as principal 1 would see Bob's input "I don't like Bangkok
+   Bistro").  However, a shared dialog does not imply direct
+   communication between all participants or unrestricted visibility
+   into the dialog context.  Agent 1 in the picture would act as
+   mediator, deciding what information is seen by each of the two
+   principals.
+
+   Support for shared multi-party dialogs is optional.  Pairwise dialogs
+   remain the baseline ACP interaction model, and correlated pairwise
+   dialogs remain a valid means of realizing multi-party interaction.
+   The additional mechanisms required to support shared multi-party
+   dialogs, including membership management and the distribution of
+   authorized dialog context, are left to protocol design.
+
+   OPEN ISSUE - Do we want multi-party support?  If we do, there are
+   several different architectural approaches for it.  One is -
+   introduce the idea that an agentic dialog is foundationally
+   multiparty, with two-party as a simplified sub-case.  The alternative
+   is to keep an agentic-dialog as two party, and introduce an
+   additional protocol identifier - a "conference ID" - and associated
+   primitives.
+
+6.4.  Identity Management
 
    Identity Management establishes who the principal of a dialog is, and
    the principals in an upward delegation chain.  It builds on the agent
@@ -1033,7 +1177,7 @@ Principal --------------> Delegating Agent --------------> Delegated Agent
    associated with the agentic dialog and how that association is
    preserved.
 
-6.3.1.  Identity Roles
+6.4.1.  Identity Roles
 
    The architecture keeps the following identities distinct:
 
@@ -1171,7 +1315,7 @@ Principal --------------> Delegating Agent --------------> Delegated Agent
    High-throughput reliable delivery:  Used for bulk transfer of large
       data between principal and agent.  The transport substrate is
       required to support high-throughput reliable transfer with flow-
-      control isolation from other traffic classes [OPEN ISSUE].
+      control isolation from other traffic classes (OPEN ISSUE).
 
 8.2.  Message Exchange Patterns
 
@@ -1255,6 +1399,10 @@ Principal --------------> Delegating Agent --------------> Delegated Agent
    to the delegated task and cannot be broadened along the chain, and
    the delegation chain is verifiable at each hop so an agent on the
    chain cannot forge or escalate it.
+
+   Knowledge of an Activity identifier is not authorization.  Possessing
+   it grants no access to dialog context and permits no action; it
+   supports correlation only, and only for an authorized party.
 
    Valid credentials do not show that an agent runs on an uncompromised
    platform.  Attestation allows a peer to assess the integrity of the
@@ -1428,3 +1576,13 @@ Authors' Addresses
    Suresh Krishnan
    Cisco
    Email: suresh.krishnan@gmail.com
+
+
+   Hesham Moussa
+   Huawei Canada
+   Email: hesham.moussa@huawei.com
+
+
+   Arashmid Akhavain
+   Huawei Canada
+   Email: arashmid.akhavain@huawei.com

@@ -11,6 +11,8 @@
 <meta content="Kehan Yao" name="author">
 <meta content="Dapeng Liu" name="author">
 <meta content="Suresh Krishnan" name="author">
+<meta content="Hesham Moussa" name="author">
+<meta content="Arashmid Akhavain" name="author">
 <meta content="
        This document defines the terminology and architecture for AI agent communications protocols over the Internet. It provides the foundational architectural elements for the Agent Communications Protocol (ACP) - also known as agentproto - a new protocol to be developed in the IETF. ACP enables communication between user agent clients and AI agents, between AI Agents and other AI Agents, or between AI Agents and tools. All three of these interaction patterns - and the many use cases therein - require a session-like protocol which handles lifecycle management, including creation, modification, deletion and so on - along with the exchange of input and output. These session-like associations can be extremely long lived - running for hours or even days - and span multiple IP hosts used by both the principal and by the agent. They can also be highly intermittent with asynchronous responses. All of these mean a new type of protocol is needed. 
     " name="description">
@@ -1052,7 +1054,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Rosenberg, et al.</td>
-<td class="center">Expires 7 June 2027</td>
+<td class="center">Expires 18 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1065,12 +1067,12 @@ svg {
 <dd class="internet-draft">draft-manyfolks-agentproto-arch-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-04" class="published">4 December 2026</time>
+<time datetime="2026-12-15" class="published">15 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-07">7 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-18">18 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1096,6 +1098,14 @@ svg {
 <div class="author">
       <div class="author-name">S. Krishnan</div>
 <div class="org">Cisco</div>
+</div>
+<div class="author">
+      <div class="author-name">H. Moussa</div>
+<div class="org">Huawei Canada</div>
+</div>
+<div class="author">
+      <div class="author-name">A. Akhavain</div>
+<div class="org">Huawei Canada</div>
 </div>
 </dd>
 </dl>
@@ -1139,7 +1149,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 7 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 18 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1255,35 +1265,36 @@ svg {
                     <p id="section-toc.1-1.6.2.1.2.1.1"><a href="#section-6.1.1" class="auto internal xref">6.1.1</a>.  <a href="#name-agentic-dialog-identifier-a" class="internal xref">Agentic Dialog Identifier and Correlation</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1.2.2">
-                    <p id="section-toc.1-1.6.2.1.2.2.1"><a href="#section-6.1.2" class="auto internal xref">6.1.2</a>.  <a href="#name-lifecycle" class="internal xref">Lifecycle</a></p>
+                    <p id="section-toc.1-1.6.2.1.2.2.1"><a href="#section-6.1.2" class="auto internal xref">6.1.2</a>.  <a href="#name-typed-dialog-relationships" class="internal xref">Typed Dialog Relationships</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1.2.3">
-                    <p id="section-toc.1-1.6.2.1.2.3.1"><a href="#section-6.1.3" class="auto internal xref">6.1.3</a>.  <a href="#name-exchange" class="internal xref">Exchange</a></p>
+                    <p id="section-toc.1-1.6.2.1.2.3.1"><a href="#section-6.1.3" class="auto internal xref">6.1.3</a>.  <a href="#name-lifecycle" class="internal xref">Lifecycle</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1.2.4">
-                    <p id="section-toc.1-1.6.2.1.2.4.1"><a href="#section-6.1.4" class="auto internal xref">6.1.4</a>.  <a href="#name-recovery" class="internal xref">Recovery</a></p>
+                    <p id="section-toc.1-1.6.2.1.2.4.1"><a href="#section-6.1.4" class="auto internal xref">6.1.4</a>.  <a href="#name-exchange" class="internal xref">Exchange</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1.2.5">
-                    <p id="section-toc.1-1.6.2.1.2.5.1"><a href="#section-6.1.5" class="auto internal xref">6.1.5</a>.  <a href="#name-structured-error-and-progre" class="internal xref">Structured Error and Progress Signaling</a></p>
+                    <p id="section-toc.1-1.6.2.1.2.5.1"><a href="#section-6.1.5" class="auto internal xref">6.1.5</a>.  <a href="#name-recovery" class="internal xref">Recovery</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1.2.6">
-                    <p id="section-toc.1-1.6.2.1.2.6.1"><a href="#section-6.1.6" class="auto internal xref">6.1.6</a>.  <a href="#name-cancellation-and-interrupti" class="internal xref">Cancellation and Interruption</a></p>
+                    <p id="section-toc.1-1.6.2.1.2.6.1"><a href="#section-6.1.6" class="auto internal xref">6.1.6</a>.  <a href="#name-structured-error-and-progre" class="internal xref">Structured Error and Progress Signaling</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1.2.7">
+                    <p id="section-toc.1-1.6.2.1.2.7.1"><a href="#section-6.1.7" class="auto internal xref">6.1.7</a>.  <a href="#name-cancellation-and-interrupti" class="internal xref">Cancellation and Interruption</a></p>
 </li>
                 </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2">
-                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-authorization-and-delegatio" class="internal xref">Authorization and Delegation</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.1">
-                    <p id="section-toc.1-1.6.2.2.2.1.1"><a href="#section-6.2.1" class="auto internal xref">6.2.1</a>.  <a href="#name-delegation" class="internal xref">Delegation</a></p>
-</li>
-                </ul>
+                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-delegation" class="internal xref">Delegation</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3">
-                <p id="section-toc.1-1.6.2.3.1"><a href="#section-6.3" class="auto internal xref">6.3</a>.  <a href="#name-identity-management" class="internal xref">Identity Management</a></p>
+                <p id="section-toc.1-1.6.2.3.1"><a href="#section-6.3" class="auto internal xref">6.3</a>.  <a href="#name-multi-party-interaction" class="internal xref">Multi-party Interaction</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.4">
+                <p id="section-toc.1-1.6.2.4.1"><a href="#section-6.4" class="auto internal xref">6.4</a>.  <a href="#name-identity-management" class="internal xref">Identity Management</a></p>
 <ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.1">
-                    <p id="section-toc.1-1.6.2.3.2.1.1"><a href="#section-6.3.1" class="auto internal xref">6.3.1</a>.  <a href="#name-identity-roles" class="internal xref">Identity Roles</a></p>
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.4.2.1">
+                    <p id="section-toc.1-1.6.2.4.2.1.1"><a href="#section-6.4.1" class="auto internal xref">6.4.1</a>.  <a href="#name-identity-roles" class="internal xref">Identity Roles</a></p>
 </li>
                 </ul>
 </li>
@@ -1411,7 +1422,7 @@ The principal can be a human user (as in the user agent to AI agent case noted a
         <dd class="break"></dd>
 <dt id="section-2-1.9">Task:</dt>
         <dd style="margin-left: 1.5em" id="section-2-1.10">
-          <p id="section-2-1.10.1">A unit of work submitted by a principal to an agent, typically expressed through the input provided to the agent which describes the task to be done. In some agentic dialogs, the task may evolve throughout its lifetime. In other agent dialogs, such as that used for communications between an AI agent and a tool, there may be just one. In other agentic dialogs, there is no real notion of task - it's just a conversation.<a href="#section-2-1.10.1" class="pilcrow">¶</a></p>
+          <p id="section-2-1.10.1">A unit of work submitted by a principal to an agent, typically expressed through the input provided to the agent which describes the task to be done. In some agentic dialogs, the task may evolve throughout its lifetime. In other agent dialogs, such as that used for communications between an AI agent and a tool, there may be just one. In other agentic dialogs, there is no real notion of task - it's just a conversation. An agentic dialog may therefore contain zero or more tasks.<a href="#section-2-1.10.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 <dt id="section-2-1.11">Context:</dt>
@@ -1456,7 +1467,7 @@ The principal can be a human user (as in the user agent to AI agent case noted a
         <dd class="break"></dd>
 <dt id="section-2-1.27">Dialog Context:</dt>
         <dd style="margin-left: 1.5em" id="section-2-1.28">
-          <p id="section-2-1.28.1">Dialog context refers to the state maintained by, and exchanged via, the ACP protocol. Each agentic dialog is associated 1-1 with an instance of dialog context. The dialog context has two primary elements - meta-data and the log. Meta-data is the set of information that is required for the operation of the protocol itself, and includes protocol identifiers (such as the Agentic Dialog Identifier (ADID)), the identity of the principal, identities of the principals in any delegation chain, the URI for the agent, supported modalities, start time, and so on. The log is the append-only collection of the inputs provided by the principal, the outputs provided by the agent (inclusive of response, information and progress output). The log includes data across all modalities, including real-time voice and video, along with text, images and structured data.<a href="#section-2-1.28.1" class="pilcrow">¶</a></p>
+          <p id="section-2-1.28.1">Dialog context refers to the state maintained by, and exchanged via, the ACP protocol. Each agentic dialog is associated 1-1 with an instance of dialog context. The dialog context has two primary elements - meta-data and the log. Meta-data is the set of information that is required for the operation of the protocol itself, and includes protocol identifiers (such as the Agentic Dialog Identifier (ADID)), the identity of the principal, typed relationships to other dialogs, identities of the principals in any delegation chain, the URI for the agent, supported modalities, start time, and so on. The log is the append-only collection of the inputs provided by the principal, the outputs provided by the agent (inclusive of response, information and progress output). The log includes data across all modalities, including real-time voice and video, along with text, images and structured data.<a href="#section-2-1.28.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 <dt id="section-2-1.29">Log:</dt>
@@ -1498,20 +1509,25 @@ authentication, authorization, and accountability.<a href="#section-2-1.40.1" cl
 its behalf.<a href="#section-2-1.42.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-1.43">Tool:</dt>
+<dt id="section-2-1.43">Typed Relationship:</dt>
         <dd style="margin-left: 1.5em" id="section-2-1.44">
-          <p id="section-2-1.44.1">A service invoked by an AI agent to retrieve data or perform operations.
-A tool is not necessarily an AI agent. However, in some cases a tool can be session-oriented in nature.<a href="#section-2-1.44.1" class="pilcrow">¶</a></p>
+          <p id="section-2-1.44.1">A directed association between agentic dialogs, recorded by a participant, that identifies how they relate. A typed relationship identifies the ADIDs of the related dialogs and a relationship type, and may include the identity of the party on whose behalf the delegating dialog acts. It is correlation metadata and does not itself confer authorization or prove that a delegation occurred.<a href="#section-2-1.44.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-1.45">Trust Boundary:</dt>
+<dt id="section-2-1.45">Tool:</dt>
         <dd style="margin-left: 1.5em" id="section-2-1.46">
-          <p id="section-2-1.46.1">A boundary between administrative domains.<a href="#section-2-1.46.1" class="pilcrow">¶</a></p>
+          <p id="section-2-1.46.1">A service invoked by an AI agent to retrieve data or perform operations.
+A tool is not necessarily an AI agent. However, in some cases a tool can be session-oriented in nature.<a href="#section-2-1.46.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-1.47">Message:</dt>
+<dt id="section-2-1.47">Trust Boundary:</dt>
         <dd style="margin-left: 1.5em" id="section-2-1.48">
-          <p id="section-2-1.48.1">A discrete unit of communication exchanged between the principal and agent<a href="#section-2-1.48.1" class="pilcrow">¶</a></p>
+          <p id="section-2-1.48.1">A boundary between administrative domains.<a href="#section-2-1.48.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-1.49">Message:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-1.50">
+          <p id="section-2-1.50.1">A discrete unit of communication exchanged between the principal and agent<a href="#section-2-1.50.1" class="pilcrow">¶</a></p>
 </dd>
       <dd class="break"></dd>
 </dl>
@@ -1533,7 +1549,7 @@ A tool is not necessarily an AI agent. However, in some cases a tool can be sess
        v
 +-------------+        +--------+
 |  Agent (A)  |-------&gt;|  Tool  |
-+------+------+ (ACP.  +--------+
++------+------+ (ACP,  +--------+
   (ACP)|         other)
        V
 +-------------+        +--------+
@@ -1580,8 +1596,10 @@ A tool is not necessarily an AI agent. However, in some cases a tool can be sess
       </h2>
 <p id="section-4-1">When we look at all of the interaction patterns, there is a common theme which runs through all of them - the notion of a long-lived association between two entities, with a growing context window as the interaction progresses, with a defined start and eventual finish. That's a mouthful, so we propose a specific name for this - an agentic dialog.<a href="#section-4-1" class="pilcrow">¶</a></p>
 <p id="section-4-2">An agentic dialog is defined as an association between two parties - a principal whose role is to provide input to, and receive output from, an agent - and the agent, which is running a process which has properties which are agentic in nature. The agentic properties that are relevant here are (1) conversational continuity, and (2) driven by natural language in each direction.<a href="#section-4-2" class="pilcrow">¶</a></p>
-<p id="section-4-3">The principal can be a human user (as in the user agent to AI agent case noted above), but the principal can also be an AI agent - as in the A2A case. The agent is typically an AI Agent, but it could be another human,  with that human being receiving the input and providing output. In this way, the term "agent" defined here refers strictly to the role in the protocol, which can be fulfilled by a human agent, an AI agent, or even traditional software. Indeed, in the A2T case, the agent might be a piece of software which supports only a small amount of conversational capability.<a href="#section-4-3" class="pilcrow">¶</a></p>
-<p id="section-4-4">The agentic dialog is facilitated by a protocol, which runs between a client (acting on behalf of the principal) and a server (acting on behalf of the agent). These distinctions are important, because the protocol needs to communicate information which is sometimes relevant only to the client (such as an identifier for the agentic dialog), and sometimes information relevant only to the principal - such as the text that is communicated. This layering is similar to how other Internet protocols operate, e.g, email - which has distinct concepts of envelope (meant for the mail agent) and the body (relevant for the recipient).<a href="#section-4-4" class="pilcrow">¶</a></p>
+<p id="section-4-3">A dialog may involve zero or more tasks. A task is not a protocol object that must exist for every dialog; it is a descriptive unit of work that may be explicit, evolving, or absent.<a href="#section-4-3" class="pilcrow">¶</a></p>
+<p id="section-4-4">The principal can be a human user (as in the user agent to AI agent case noted above), but the principal can also be an AI agent - as in the A2A case. The agent is typically an AI Agent, but it could be another human,  with that human being receiving the input and providing output. In this way, the term "agent" defined here refers strictly to the role in the protocol, which can be fulfilled by a human agent, an AI agent, or even traditional software. Indeed, in the A2T case, the agent might be a piece of software which supports only a small amount of conversational capability.<a href="#section-4-4" class="pilcrow">¶</a></p>
+<p id="section-4-5">The agentic dialog is facilitated by a protocol, which runs between a client (acting on behalf of the principal) and a server (acting on behalf of the agent). These distinctions are important, because the protocol needs to communicate information which is sometimes relevant only to the client (such as an identifier for the agentic dialog), and sometimes information relevant only to the principal - such as the text that is communicated. This layering is similar to how other Internet protocols operate, e.g, email - which has distinct concepts of envelope (meant for the mail agent) and the body (relevant for the recipient).<a href="#section-4-5" class="pilcrow">¶</a></p>
+<p id="section-4-6">The pairwise agentic dialog is the baseline model used throughout this document. Unless otherwise stated, the definitions, architectural properties, and functional decomposition described herein apply to this model. These descriptions do not preclude optional support for shared multi-party dialogs, as discussed in <a href="#multi-party" class="auto internal xref">Section 6.3</a>.<a href="#section-4-6" class="pilcrow">¶</a></p>
 <div id="definitional-properties">
 <section id="section-4.1">
         <h3 id="name-definitional-properties">
@@ -1766,7 +1784,7 @@ A tool is not necessarily an AI agent. However, in some cases a tool can be sess
 <p id="section-5-3">The principal accesses the agent through one or more distinct clients over the lifetime of a specific agentic dialog. The notion of "distinct" here is that they can reside on different IP hosts. As noted in the examples above, in an A2A use case, the client might be on a virtual compute node A with a specific IP today, and then tomorrow the principal (an AI agent in this case) resumes the dialog from a different virtual compute node B with a different IP.<a href="#section-5-3" class="pilcrow">¶</a></p>
 <p id="section-5-4">In the same way, a particular named agent - and any instance of an agentic dialog created with that agent - can be accessed through a multiplicity of distinct servers - each of which is on a distinct host.<a href="#section-5-4" class="pilcrow">¶</a></p>
 <p id="section-5-5">ACP, as an on-the-wire protocol, runs over an IP network between the clients and servers.<a href="#section-5-5" class="pilcrow">¶</a></p>
-<p id="section-5-6">The ACP protocol is fundamentally two-party - it is between a principal and an agent. More complex topologies are supported by cascading together multiple independent agentic dialogs. For example, a user might connect to a an agent for banking, and that agent connects to a second agent for a mortgage quote. In this case, there are two distinct agentic dialogs, two unrelated instances of ACP. They are connected only through delegated identities and the chain of dialog context identifiers that are passed from one to the other.<a href="#section-5-6" class="pilcrow">¶</a></p>
+<p id="section-5-6">The ACP protocol is fundamentally two-party - it is between a principal and an agent. More complex topologies are supported by cascading together multiple independent agentic dialogs. For example, a user might connect to a an agent for banking, and that agent connects to a second agent for a mortgage quote. In this case, there are two distinct agentic dialogs, two independent instances of ACP. They are correlated through delegated identities, the chain of dialog context identifiers passed from one to the other, and the correlation mechanisms described in this document.<a href="#section-5-6" class="pilcrow">¶</a></p>
 <p id="section-5-7">The clients and servers exist on IP hosts. The agent in the picture is conceptual in nature, and is not an IP host. It might be a human, but most often is an AI agent composed of a harness and LLM, building and using context fed by the input received from the server.<a href="#section-5-7" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1841,159 +1859,229 @@ association;<a href="#section-6.1.1-2.2.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 <p id="section-6.1.1-3">The dialog identifier should be a UUID, unique in space and time, and unguessable. Knowledge of an ADID provides no information whatsoever about the agentic dialog. Knowledge of the ADID is also insufficient for a client to connect to the server and access the agentic dialog in any way - the client must also authenticate itself, and be authorized for such access.<a href="#section-6.1.1-3" class="pilcrow">¶</a></p>
+<p id="section-6.1.1-4">The ADID provides a persistent reference to the agentic dialog and its associated Dialog Context instance. The Dialog Context, including its identity, correlation, and delegation metadata, is maintained independently of individual transport connections and server instances to support dialog continuity and recovery. The mechanisms for storing, locating, and recovering Dialog Context are implementation-specific. Knowledge of an ADID does not imply authorization to access or modify the associated Dialog Context.<a href="#section-6.1.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="relationships">
+<section id="section-6.1.2">
+          <h4 id="name-typed-dialog-relationships">
+<a href="#section-6.1.2" class="section-number selfRef">6.1.2. </a><a href="#name-typed-dialog-relationships" class="section-name selfRef">Typed Dialog Relationships</a>
+          </h4>
+<p id="section-6.1.2-1">Independently maintained agentic dialogs may be correlated for different purposes. A typed relationship is a directed association between distinct dialogs, identified by their respective ADIDs and labeled with a relationship type. Such relationships may be maintained as part of the Dialog Context metadata and selectively disclosed.<a href="#section-6.1.2-1" class="pilcrow">¶</a></p>
+<p id="section-6.1.2-2">The ADID-Delegation-Chain described in <a href="#delegation" class="auto internal xref">Section 6.2</a> represents one form of typed correlation, expressing a sequence of delegated-from relationships. The immediate relationship associates a delegated dialog with the dialog from which the delegation originated, while the associated principal identity and authorization semantics remain as defined in the delegation mechanism.<a href="#section-6.1.2-2" class="pilcrow">¶</a></p>
+<p id="section-6.1.2-3">Other potential relationship types include:<a href="#section-6.1.2-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6.1.2-4.1">
+              <p id="section-6.1.2-4.1.1">continuation-of: the dialog continues the work of the referenced dialog, for example after a handoff. It does not by itself assert termination of the referenced dialog.<a href="#section-6.1.2-4.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-6.1.2-4.2">
+              <p id="section-6.1.2-4.2.1">replaces: the dialog supersedes the referenced dialog in fulfilling a particular purpose.<a href="#section-6.1.2-4.2.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-6.1.2-4.3">
+              <p id="section-6.1.2-4.3.1">aggregated-from: the dialog combines results from several referenced dialogs.<a href="#section-6.1.2-4.3.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+<p id="section-6.1.2-5">A typed relationship is correlation metadata. It does not establish authority, prove that a delegation occurred, or grant access to the referenced dialog. Authority continues to be established by credentials and the constraints in <a href="#delegation" class="auto internal xref">Section 6.2</a> and <a href="#delegation-chain" class="auto internal xref">Section 7.4</a>. Possession of a relationship does not authorize resolution of another dialog's context.<a href="#section-6.1.2-5" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-6.1.2-6">
+<pre>
+D1: principal &lt;-&gt; delegating agent       ADID: 167
+D2: delegating agent &lt;-&gt; delegated agent ADID: 293
+
+D2 metadata:
+  delegated-from: 167
+  on-behalf-of: Principal
+
+Potential extension examples (asserted independently):
+  continuation-of: 167
+  replaces: 167
+  aggregated-from: 167, 168
+</pre><a href="#section-6.1.2-6" class="pilcrow">¶</a>
+</div>
+<p id="section-6.1.2-7">The additional relationship types are illustrative and are not required for initial ACP interoperability.<a href="#section-6.1.2-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="lifecycle">
-<section id="section-6.1.2">
+<section id="section-6.1.3">
           <h4 id="name-lifecycle">
-<a href="#section-6.1.2" class="section-number selfRef">6.1.2. </a><a href="#name-lifecycle" class="section-name selfRef">Lifecycle</a>
+<a href="#section-6.1.3" class="section-number selfRef">6.1.3. </a><a href="#name-lifecycle" class="section-name selfRef">Lifecycle</a>
           </h4>
-<p id="section-6.1.2-1">ACP needs to perform lifecycle management, covering:<a href="#section-6.1.2-1" class="pilcrow">¶</a></p>
+<p id="section-6.1.3-1">ACP needs to perform lifecycle management, covering:<a href="#section-6.1.3-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-6.1.2-2.1">
-              <p id="section-6.1.2-2.1.1">Initiation: beginning a new agentic dialog<a href="#section-6.1.2-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.1.3-2.1">
+              <p id="section-6.1.3-2.1.1">Initiation: beginning a new agentic dialog<a href="#section-6.1.3-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.1.2-2.2">
-              <p id="section-6.1.2-2.2.1">Termination: ending an agentic dialog such that it cannot be resumed<a href="#section-6.1.2-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.1.3-2.2">
+              <p id="section-6.1.3-2.2.1">Termination: ending an agentic dialog such that it cannot be resumed<a href="#section-6.1.3-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.1.2-2.3">
-              <p id="section-6.1.2-2.3.1">Suspension: Pausing input or output, so that there no longer remains any active transport level connection for exchaging that input or output. Suspension could be time based, or explicitly triggered.<a href="#section-6.1.2-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.1.3-2.3">
+              <p id="section-6.1.3-2.3.1">Suspension: Pausing input or output, so that there no longer remains any active transport level connection for exchaging that input or output. Suspension could be time based, or explicitly triggered.<a href="#section-6.1.3-2.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.1.2-2.4">
-              <p id="section-6.1.2-2.4.1">Resumption: Resuming input or output, requiring (if needed) creation or modification of transport connections to convey the input or output. Resumption also requires protocol agreement on whether the client needs to replay prior input, or whether the server had already processed it.<a href="#section-6.1.2-2.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.1.3-2.4">
+              <p id="section-6.1.3-2.4.1">Resumption: Resuming input or output, requiring (if needed) creation or modification of transport connections to convey the input or output. Resumption also requires protocol agreement on whether the client needs to replay prior input, or whether the server had already processed it.<a href="#section-6.1.3-2.4.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.1.2-2.5">
-              <p id="section-6.1.2-2.5.1">Cancellation: cancellation of prior input<a href="#section-6.1.2-2.5.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.1.3-2.5">
+              <p id="section-6.1.3-2.5.1">Cancellation: cancellation of prior input<a href="#section-6.1.3-2.5.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
-<p id="section-6.1.2-3">Agent interactions are often long-lived, interruption-prone, and delegated across multiple hops. Each agentic dialog is required to have an ADID that survives network interruption or change. If a transport connection is interrupted, an agent uses the ADID to re-associate the existing agentic dialog with the newly formed connection, instead of initiating a new agentic dialog. Of course, proper authentication is also required - knowledge of the ADID is insufficient for the newly formed connection to be associated to the agentic dialog.<a href="#section-6.1.2-3" class="pilcrow">¶</a></p>
-<p id="section-6.1.2-4">Similarly, an agent performing delegation uses the ADID to correlate the agentic dialog it terminates, with the one it initiates.<a href="#section-6.1.2-4" class="pilcrow">¶</a></p>
-<p id="section-6.1.2-5">Agentic Dialogs are defined above any transport protocol connection (TCP connection, QUIC connection) or TLS association. QUIC Connection ID and TLS resumption provide connection-level continuity; they preserve transport and cryptographic state, not agentic dialog state.<a href="#section-6.1.2-5" class="pilcrow">¶</a></p>
+<p id="section-6.1.3-3">Agent interactions are often long-lived, interruption-prone, and delegated across multiple hops. Each agentic dialog is required to have an ADID that survives network interruption or change. If a transport connection is interrupted, an agent uses the ADID to re-associate the existing agentic dialog with the newly formed connection, instead of initiating a new agentic dialog. Of course, proper authentication is also required - knowledge of the ADID is insufficient for the newly formed connection to be associated to the agentic dialog.<a href="#section-6.1.3-3" class="pilcrow">¶</a></p>
+<p id="section-6.1.3-4">Similarly, an agent performing delegation uses the ADID to correlate the agentic dialog it terminates, with the one it initiates.<a href="#section-6.1.3-4" class="pilcrow">¶</a></p>
+<p id="section-6.1.3-5">Agentic Dialogs are defined above any transport protocol connection (TCP connection, QUIC connection) or TLS association. QUIC Connection ID and TLS resumption provide connection-level continuity; they preserve transport and cryptographic state, not agentic dialog state.<a href="#section-6.1.3-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="exchange">
-<section id="section-6.1.3">
+<section id="section-6.1.4">
           <h4 id="name-exchange">
-<a href="#section-6.1.3" class="section-number selfRef">6.1.3. </a><a href="#name-exchange" class="section-name selfRef">Exchange</a>
+<a href="#section-6.1.4" class="section-number selfRef">6.1.4. </a><a href="#name-exchange" class="section-name selfRef">Exchange</a>
           </h4>
-<p id="section-6.1.3-1">ACP allows the principal, through the ACP client, to provide input to the agent, delivered via a server.<a href="#section-6.1.3-1" class="pilcrow">¶</a></p>
-<p id="section-6.1.3-2">The input constitutes many modalities, including voice, video, text (i.e., chat), images, and structured data. These modalities encompass both real-time (video and voice), and non-real-time (text, images, and structured data). In the case of A2A for example, the input might be a piece of text which describes the task to perform - a request to recognize an image, along with the image to recognize.<a href="#section-6.1.3-2" class="pilcrow">¶</a></p>
-<p id="section-6.1.3-3">ACP allows the principal to contribute input at any time, and the agent to provide output at any time.<a href="#section-6.1.3-3" class="pilcrow">¶</a></p>
-<p id="section-6.1.3-4">Output, like input, can contain all modalities. If a principal is providing input via real-time voice, the output might be real-time voice too. However, it can also include progress signaling, such as tool calls or skill loading, to be rendered on a UI.<a href="#section-6.1.3-4" class="pilcrow">¶</a></p>
-<p id="section-6.1.3-5">Not all agents and principals can handle all modalities. For this reason, ACP requires traditional negotiation capabilities, allowing them to be exchanged at the beginning of the agentic dialog.<a href="#section-6.1.3-5" class="pilcrow">¶</a></p>
+<p id="section-6.1.4-1">ACP allows the principal, through the ACP client, to provide input to the agent, delivered via a server.<a href="#section-6.1.4-1" class="pilcrow">¶</a></p>
+<p id="section-6.1.4-2">The input constitutes many modalities, including voice, video, text (i.e., chat), images, and structured data. These modalities encompass both real-time (video and voice), and non-real-time (text, images, and structured data). In the case of A2A for example, the input might be a piece of text which describes the task to perform - a request to recognize an image, along with the image to recognize.<a href="#section-6.1.4-2" class="pilcrow">¶</a></p>
+<p id="section-6.1.4-3">ACP allows the principal to contribute input at any time, and the agent to provide output at any time.<a href="#section-6.1.4-3" class="pilcrow">¶</a></p>
+<p id="section-6.1.4-4">Output, like input, can contain all modalities. If a principal is providing input via real-time voice, the output might be real-time voice too. However, it can also include progress signaling, such as tool calls or skill loading, to be rendered on a UI.<a href="#section-6.1.4-4" class="pilcrow">¶</a></p>
+<p id="section-6.1.4-5">Not all agents and principals can handle all modalities. For this reason, ACP requires traditional negotiation capabilities, allowing them to be exchanged at the beginning of the agentic dialog.<a href="#section-6.1.4-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="recovery">
-<section id="section-6.1.4">
+<section id="section-6.1.5">
           <h4 id="name-recovery">
-<a href="#section-6.1.4" class="section-number selfRef">6.1.4. </a><a href="#name-recovery" class="section-name selfRef">Recovery</a>
+<a href="#section-6.1.5" class="section-number selfRef">6.1.5. </a><a href="#name-recovery" class="section-name selfRef">Recovery</a>
           </h4>
-<p id="section-6.1.4-1">As noted in {#network-arch}, ACP needs to handle the fact that the agentic dialog can work even when the client and the server move between IP hosts through the lifetime of the dialog.<a href="#section-6.1.4-1" class="pilcrow">¶</a></p>
-<p id="section-6.1.4-2">Similarly, ACP needs to provide recovery in case any of these hosts should fail during the agentic dialog. This can happen during the exchange of real-time media (e.g., a server fails while receiving the user's voice input), or during the transmission of non-real-time input (the client sends a text message, and the server failed while processing it, but before completion of that processing).<a href="#section-6.1.4-2" class="pilcrow">¶</a></p>
-<p id="section-6.1.4-3">ACP also needs to provide rehydration. If a new client instance starts up in the middle of the dialog, it may need to hydrate any input or output which had been sent or received but not yet made it to any local databases used for storage.<a href="#section-6.1.4-3" class="pilcrow">¶</a></p>
+<p id="section-6.1.5-1">As noted in {#network-arch}, ACP needs to handle the fact that the agentic dialog can work even when the client and the server move between IP hosts through the lifetime of the dialog.<a href="#section-6.1.5-1" class="pilcrow">¶</a></p>
+<p id="section-6.1.5-2">Similarly, ACP needs to provide recovery in case any of these hosts should fail during the agentic dialog. This can happen during the exchange of real-time media (e.g., a server fails while receiving the user's voice input), or during the transmission of non-real-time input (the client sends a text message, and the server failed while processing it, but before completion of that processing).<a href="#section-6.1.5-2" class="pilcrow">¶</a></p>
+<p id="section-6.1.5-3">ACP also needs to provide rehydration. If a new client instance starts up in the middle of the dialog, it may need to hydrate any input or output which had been sent or received but not yet made it to any local databases used for storage.<a href="#section-6.1.5-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="error-signaling">
-<section id="section-6.1.5">
+<section id="section-6.1.6">
           <h4 id="name-structured-error-and-progre">
-<a href="#section-6.1.5" class="section-number selfRef">6.1.5. </a><a href="#name-structured-error-and-progre" class="section-name selfRef">Structured Error and Progress Signaling</a>
+<a href="#section-6.1.6" class="section-number selfRef">6.1.6. </a><a href="#name-structured-error-and-progre" class="section-name selfRef">Structured Error and Progress Signaling</a>
           </h4>
-<p id="section-6.1.5-1">ACP is required to carry more than the final output of the agent in each turn. It is required to also convey incremental output, progress updates, checkpoint states, cancellation states, and structured errors usable by an orchestrating peer. Error signaling is required to distinguish transport failure from application failure, authorization failure, policy rejection, timeout, validation failure, and interoperability problems. Progress and liveness notifications are required to be representable independently of final completion so that a peer can tell whether an agent is active, blocked on external input, or waiting in a recoverable state. It is required to ensure that terminal error or cancellation signals are not silently lost if an ordinary data stream fails.<a href="#section-6.1.5-1" class="pilcrow">¶</a></p>
+<p id="section-6.1.6-1">ACP is required to carry more than the final output of the agent in each turn. It is required to also convey incremental output, progress updates, checkpoint states, cancellation states, and structured errors usable by an orchestrating peer. Error signaling is required to distinguish transport failure from application failure, authorization failure, policy rejection, timeout, validation failure, and interoperability problems. Progress and liveness notifications are required to be representable independently of final completion so that a peer can tell whether an agent is active, blocked on external input, or waiting in a recoverable state. It is required to ensure that terminal error or cancellation signals are not silently lost if an ordinary data stream fails.<a href="#section-6.1.6-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="cancellation">
-<section id="section-6.1.6">
+<section id="section-6.1.7">
           <h4 id="name-cancellation-and-interrupti">
-<a href="#section-6.1.6" class="section-number selfRef">6.1.6. </a><a href="#name-cancellation-and-interrupti" class="section-name selfRef">Cancellation and Interruption</a>
+<a href="#section-6.1.7" class="section-number selfRef">6.1.7. </a><a href="#name-cancellation-and-interrupti" class="section-name selfRef">Cancellation and Interruption</a>
           </h4>
-<p id="section-6.1.6-1">Agent execution may be interrupted by user/principal action, policy enforcement, higher-priority work, loss of authorization, or dependent-subtask failure. The protocol is required to define explicit application-layer cancellation and interruption signaling, rather than rely on connection teardown at transport protocol layer. Cancellation is required to identify the affected scope, including a single invocation, delegated subtree, or entire agentic dialog. Receiving agents are required to treat cancellation as idempotent and report whether execution stopped, had already completed, or could not be fully rolled back due to an irreversible action. In multi-hop deployments, interruption semantics are required to propagate predictably so that dependent subtasks do not continue after withdrawal of the parent task.<a href="#section-6.1.6-1" class="pilcrow">¶</a></p>
+<p id="section-6.1.7-1">Agent execution may be interrupted by user/principal action, policy enforcement, higher-priority work, loss of authorization, or dependent-subtask failure. The protocol is required to define explicit application-layer cancellation and interruption signaling, rather than rely on connection teardown at transport protocol layer. Cancellation is required to identify the affected scope, including a single invocation, delegated subtree, or entire agentic dialog. Receiving agents are required to treat cancellation as idempotent and report whether execution stopped, had already completed, or could not be fully rolled back due to an irreversible action. In multi-hop deployments, interruption semantics are required to propagate predictably so that dependent subtasks do not continue after withdrawal of the parent task.<a href="#section-6.1.7-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
-<div id="authorization-and-delegation">
-<section id="section-6.2">
-        <h3 id="name-authorization-and-delegatio">
-<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-authorization-and-delegatio" class="section-name selfRef">Authorization and Delegation</a>
-        </h3>
-<p id="section-6.2-1">Authorization and Delegation determines whether a principal is permitted to
-act within an agentic dialog and on whose behalf. This sub-block does not define an
-authorization mechanism. It identifies the functions and the information that
-the Agent Communication Protocol needs to associate with a dialog so that
-existing authorization mechanisms can be applied at the points where they
-matter.<a href="#section-6.2-1" class="pilcrow">¶</a></p>
-<p id="section-6.2-2">ACP relies on objects defined by other standards to convey authorization and identities. In this way, it is extensible and modular to evolving work in this area in the OAuth working group.<a href="#section-6.2-2" class="pilcrow">¶</a></p>
 <div id="delegation">
-<section id="section-6.2.1">
-          <h4 id="name-delegation">
-<a href="#section-6.2.1" class="section-number selfRef">6.2.1. </a><a href="#name-delegation" class="section-name selfRef">Delegation</a>
-          </h4>
-<p id="section-6.2.1-1">Delegation is an act between participants, not a property of a
-transport connection. The architecture distinguishes three roles:<a href="#section-6.2.1-1" class="pilcrow">¶</a></p>
+<section id="section-6.2">
+        <h3 id="name-delegation">
+<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-delegation" class="section-name selfRef">Delegation</a>
+        </h3>
+<p id="section-6.2-1">Delegation is one of the two main ways that ACP can support complex topologies involving multiple AI Agents.<a href="#section-6.2-1" class="pilcrow">¶</a></p>
+<p id="section-6.2-2">Delegation is an act between participants, not a property of a
+transport connection. The architecture distinguishes three roles:<a href="#section-6.2-2" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-6.2.1-2.1">
-              <p id="section-6.2.1-2.1.1">the principal, such as a user or an organization, whose authority is
-originally exercised;<a href="#section-6.2.1-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.2-3.1">
+            <p id="section-6.2-3.1.1">the principal, such as a user or an organization, whose authority is
+originally exercised;<a href="#section-6.2-3.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.1-2.2">
-              <p id="section-6.2.1-2.2.1">the delegating agent, which requests another agent to execute a task;<a href="#section-6.2.1-2.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-6.2-3.2">
+            <p id="section-6.2-3.2.1">the delegating agent, which requests another agent to execute a task;<a href="#section-6.2-3.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.1-2.3">
-              <p id="section-6.2.1-2.3.1">the delegated agent, which executes the task.<a href="#section-6.2.1-2.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-6.2-3.3">
+            <p id="section-6.2-3.3.1">the delegated agent, which executes the task.<a href="#section-6.2-3.3.1" class="pilcrow">¶</a></p>
 </li>
-          </ul>
-<p id="section-6.2.1-3">In multi-hop delegation, an agent can be the delegated agent for one hop and
+        </ul>
+<p id="section-6.2-4">In multi-hop delegation, an agent can be the delegated agent for one hop and
 the delegating agent for the next. A delegating agent can re-delegate authority
 derived from the original principal. A delegation can be revoked or terminated
-independently of the agentic dialog in which it was used.<a href="#section-6.2.1-3" class="pilcrow">¶</a></p>
-<p id="section-6.2.1-4">In delegated use cases, there are two distinct agentic dialogs, each with a distinct dialog context and a distinct ADID. The first is between the principal and the delegating agent, and the second between the delegating agent and the delegated agent. We refer to the second of these as the delegated dialog context. The delegated dialog context has two additional pieces of meta-data - the ADID of the first dialog context, and the identity of the principal in the first context. The delegating agent is responsible for communicating these over ACP. Conceptually, it looks like this:<a href="#section-6.2.1-4" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-6.2.1-5">
+independently of the agentic dialog in which it was used.<a href="#section-6.2-4" class="pilcrow">¶</a></p>
+<p id="section-6.2-5">In delegated use cases, there are two distinct agentic dialogs, each with a distinct dialog context and a distinct ADID. The first is between the principal and the delegating agent, and the second between the delegating agent and the delegated agent. We refer to the second of these as the delegated dialog context. The delegated dialog context has two additional pieces of meta-data - the ADID of the first dialog context, and the identity of the principal in the first context. The delegating agent is responsible for communicating these over ACP. Conceptually, it looks like this:<a href="#section-6.2-5" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-6.2-6">
 <pre>
 Principal --------------&gt; Delegating Agent --------------&gt; Delegated Agent
               ADID:167                         ADID:293
                                                ADID-Delegation-Chain: 167
                                                Delegated-From: Principal
 
-</pre><a href="#section-6.2.1-5" class="pilcrow">¶</a>
+</pre><a href="#section-6.2-6" class="pilcrow">¶</a>
 </div>
-<p id="section-6.2.1-6">ADID 167 refers to the agentic dialog between the principal and delegating agent. There is a separate agentic dialog, with ADID 293, between the delegating agent and the delegated agent. However, when the second agentic dialog is formed, the delegating agent provides the chain of prior ADIDs. In this case, there is just one - 167 - which refers to the agentic dialog which triggered it. The delegating agent also conveys the identity of the principal on whose behalf they are operating, in this case it is the original principal.<a href="#section-6.2.1-6" class="pilcrow">¶</a></p>
-<p id="section-6.2.1-7">The constraints in <a href="#intent-execution" class="auto internal xref">Section 7.3</a> and <a href="#delegation-chain" class="auto internal xref">Section 7.4</a> apply: the
+<p id="section-6.2-7">ADID 167 refers to the agentic dialog between the principal and delegating agent. There is a separate agentic dialog, with ADID 293, between the delegating agent and the delegated agent. However, when the second agentic dialog is formed, the delegating agent provides the chain of prior ADIDs. In this case, there is just one - 167 - which refers to the agentic dialog which triggered it. The delegating agent also conveys the identity of the principal on whose behalf they are operating, in this case it is the original principal.<a href="#section-6.2-7" class="pilcrow">¶</a></p>
+<p id="section-6.2-8">The ADID-Delegation-Chain represents a specific form of typed dialog correlation, as described in <a href="#relationships" class="auto internal xref">Section 6.1.2</a>.<a href="#section-6.2-8" class="pilcrow">¶</a></p>
+<p id="section-6.2-9">The constraints in <a href="#intent-execution" class="auto internal xref">Section 7.3</a> and <a href="#delegation-chain" class="auto internal xref">Section 7.4</a> apply: the
 authority passed at each hop is limited to the delegated task and is not
-broadened along the chain.<a href="#section-6.2.1-7" class="pilcrow">¶</a></p>
+broadened along the chain.<a href="#section-6.2-9" class="pilcrow">¶</a></p>
 </section>
 </div>
+<div id="multi-party">
+<section id="section-6.3">
+        <h3 id="name-multi-party-interaction">
+<a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-multi-party-interaction" class="section-name selfRef">Multi-party Interaction</a>
+        </h3>
+<p id="section-6.3-1">Multi-party Interactions are ones in which - like delegation - there are multiple participants. In delegation topologies, there is no sharing of LLM context between participants. In multi-party interactions however, there is sharing of context between participants. One can think of this like a "conference call" of sorts. Each participant is contributing input to an agent, and the agent is combining the inputs across each participant to generate a single shared LLM context. Similarly, as the LLM generates output, that output is distributed to each participant.<a href="#section-6.3-1" class="pilcrow">¶</a></p>
+<p id="section-6.3-2">A canonical example of a multiparty interaction is one in which two friends are discussing making a dining reservation by talking to a dining reservation agent. Each is accessing this agent through their own computer, each running their own user agent. Each of them are able to type input to the shared AI Agent. An interaction log might look something like this:<a href="#section-6.3-2" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-6.3-3">
+<pre>
+Alice: Are there any good Thai places open tomorrow?
+AI Agent: Yes, Kala Thai and Bangkok Bistro are both open.
+Bob: I don't like Bangkok Bistro.
+Alice: Me either.
+AI Agent: OK, shall I then book Kala Thai for two tomorrow?
+</pre><a href="#section-6.3-3" class="pilcrow">¶</a>
+</div>
+<p id="section-6.3-4">This log would need to be visible to both Alice and Bob on their user agents.<a href="#section-6.3-4" class="pilcrow">¶</a></p>
+<p id="section-6.3-5">To support this, there needs to be a notion of a shared logical dialog:<a href="#section-6.3-5" class="pilcrow">¶</a></p>
+<span id="name-shared-multi-party-dialog"></span><div id="fig-multiparty-dialog">
+<figure id="figure-1">
+          <div class="alignLeft art-text artwork" id="section-6.3-6.1">
+<pre>
++--------- Shared logical Dialog ----------+
+|           +---- ACP ---- Principal 1     |
+| Agent 1 --+                              |
+|           +---- ACP ---- Principal 2     |
++------------------------------------------+
+</pre>
+</div>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-shared-multi-party-dialog" class="selfRef">Shared multi-party dialog</a>
+          </figcaption></figure>
+</div>
+<p id="section-6.3-7">Participants share this common logical dialog
+identity. Participants can join or leave an existing shared logical dialog, obtain
+access to authorized dialog context, and exercise scoped management
+permissions, subject to applicable authorization policies.<a href="#section-6.3-7" class="pilcrow">¶</a></p>
+<p id="section-6.3-8">Each participant in the shared logical dialog would typically see all of the input from the other participants (e.g., in the example above, Alice as principal 1 would see Bob's input "I don't like Bangkok Bistro"). However, a shared dialog does not imply direct communication between all
+participants or unrestricted visibility into the dialog context. Agent 1 in the picture would act as mediator, deciding what information is seen by each of the two principals.<a href="#section-6.3-8" class="pilcrow">¶</a></p>
+<p id="section-6.3-9">Support for shared multi-party dialogs is optional. Pairwise dialogs remain the baseline ACP interaction model, and correlated pairwise dialogs remain a valid means of realizing multi-party interaction. The additional mechanisms required to support shared multi-party dialogs, including membership management and the distribution of authorized dialog context, are left to protocol design.<a href="#section-6.3-9" class="pilcrow">¶</a></p>
+<p id="section-6.3-10">OPEN ISSUE -  Do we want multi-party support? If we do, there are several different architectural approaches for it. One is - introduce the idea that an agentic dialog is foundationally multiparty, with two-party as a simplified sub-case. The alternative is to keep an agentic-dialog as two party, and introduce an additional protocol identifier - a "conference ID" - and associated primitives.<a href="#section-6.3-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="identity-management">
-<section id="section-6.3">
+<section id="section-6.4">
         <h3 id="name-identity-management">
-<a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-identity-management" class="section-name selfRef">Identity Management</a>
+<a href="#section-6.4" class="section-number selfRef">6.4. </a><a href="#name-identity-management" class="section-name selfRef">Identity Management</a>
         </h3>
-<p id="section-6.3-1">Identity Management establishes who the principal of a dialog is, and the principals in an upward delegation chain. It
+<p id="section-6.4-1">Identity Management establishes who the principal of a dialog is, and the principals in an upward delegation chain. It
 builds on the agent identity requirements in <a href="#agent-identity" class="auto internal xref">Section 7.1</a> and on the
 Agent Identity Management System model in <span>[<a href="#I-D.ietf-wimse-aims" class="cite xref">I-D.ietf-wimse-aims</a>]</span>. The Agent
 Communication Protocol does not define identity credentials or authentication
 protocols. It defines how those identities are associated with the
-agentic dialog and how that association is preserved.<a href="#section-6.3-1" class="pilcrow">¶</a></p>
+agentic dialog and how that association is preserved.<a href="#section-6.4-1" class="pilcrow">¶</a></p>
 <div id="identity-roles">
-<section id="section-6.3.1">
+<section id="section-6.4.1">
           <h4 id="name-identity-roles">
-<a href="#section-6.3.1" class="section-number selfRef">6.3.1. </a><a href="#name-identity-roles" class="section-name selfRef">Identity Roles</a>
+<a href="#section-6.4.1" class="section-number selfRef">6.4.1. </a><a href="#name-identity-roles" class="section-name selfRef">Identity Roles</a>
           </h4>
-<p id="section-6.3.1-1">The architecture keeps the following identities distinct:<a href="#section-6.3.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.4.1-1">The architecture keeps the following identities distinct:<a href="#section-6.4.1-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-6.3.1-2.1">
-              <p id="section-6.3.1-2.1.1">the principal identity, which is the identity of the user or organization on
-whose behalf an agent acts;<a href="#section-6.3.1-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.4.1-2.1">
+              <p id="section-6.4.1-2.1.1">the principal identity, which is the identity of the user or organization on
+whose behalf an agent acts;<a href="#section-6.4.1-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.3.1-2.2">
-              <p id="section-6.3.1-2.2.1">the agent identity, which is the identity of the agent itself and is
-distinct from that of the principal;<a href="#section-6.3.1-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.4.1-2.2">
+              <p id="section-6.4.1-2.2.1">the agent identity, which is the identity of the agent itself and is
+distinct from that of the principal;<a href="#section-6.4.1-2.2.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
-<p id="section-6.3.1-3">Keeping these identities distinct is required so that the system can
+<p id="section-6.4.1-3">Keeping these identities distinct is required so that the system can
 distinguish the principal, the delegating agent, and the delegated agent, and so that accountability can be
-assigned to the right entity.<a href="#section-6.3.1-3" class="pilcrow">¶</a></p>
+assigned to the right entity.<a href="#section-6.4.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2082,7 +2170,7 @@ verifying it is outside the scope of this document.<a href="#section-7.5-1" clas
           <dd class="break"></dd>
 <dt id="section-8.1-3.5">High-throughput reliable delivery:</dt>
           <dd style="margin-left: 1.5em" id="section-8.1-3.6">
-            <p id="section-8.1-3.6.1">Used for bulk transfer of large data between principal and agent. The transport substrate is required to support high-throughput reliable transfer with flow-control isolation from other traffic classes [OPEN ISSUE].<a href="#section-8.1-3.6.1" class="pilcrow">¶</a></p>
+            <p id="section-8.1-3.6.1">Used for bulk transfer of large data between principal and agent. The transport substrate is required to support high-throughput reliable transfer with flow-control isolation from other traffic classes (OPEN ISSUE).<a href="#section-8.1-3.6.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 </dl>
@@ -2154,8 +2242,9 @@ identity; see <a href="#agent-identity" class="auto internal xref">Section 7.1</
       </h2>
 <p id="section-10-1">AI agents enlarge the attack surface: they act autonomously, delegate across administrative domains, and operate over long-lived dialogs that rely on long-standing delegated authority. This section highlights threats specific to the building blocks in this document; detailed mitigations are expected in the specifications of those building blocks.<a href="#section-10-1" class="pilcrow">¶</a></p>
 <p id="section-10-2">Delegated authority is the primary risk. A rogue or compromised agent may attempt to use delegated authority beyond the task it was granted, or to broaden it as it delegates onward. As required in <a href="#intent-execution" class="auto internal xref">Section 7.3</a> and <a href="#delegation-chain" class="auto internal xref">Section 7.4</a>, authority granted to an agent is scoped to the delegated task and cannot be broadened along the chain, and the delegation chain is verifiable at each hop so an agent on the chain cannot forge or escalate it.<a href="#section-10-2" class="pilcrow">¶</a></p>
-<p id="section-10-3">Valid credentials do not show that an agent runs on an uncompromised platform. Attestation allows a peer to assess the integrity of the agent's execution environment.<a href="#section-10-3" class="pilcrow">¶</a></p>
-<p id="section-10-4">QUIC and TLS 1.3 0-RTT data can be replayed by an attacker (Section 8 of <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span>). Messages that trigger non-idempotent actions are not permitted in 0-RTT data.<a href="#section-10-4" class="pilcrow">¶</a></p>
+<p id="section-10-3">Knowledge of an Activity identifier is not authorization. Possessing it grants no access to dialog context and permits no action; it supports correlation only, and only for an authorized party.<a href="#section-10-3" class="pilcrow">¶</a></p>
+<p id="section-10-4">Valid credentials do not show that an agent runs on an uncompromised platform. Attestation allows a peer to assess the integrity of the agent's execution environment.<a href="#section-10-4" class="pilcrow">¶</a></p>
+<p id="section-10-5">QUIC and TLS 1.3 0-RTT data can be replayed by an attacker (Section 8 of <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span>). Messages that trigger non-idempotent actions are not permitted in 0-RTT data.<a href="#section-10-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="privacy">
@@ -2334,6 +2423,22 @@ audit and enforce accountability where required.<a href="#section-11-2" class="p
 <div class="email">
 <span>Email:</span>
 <a href="mailto:suresh.krishnan@gmail.com" class="email">suresh.krishnan@gmail.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Hesham Moussa</span></div>
+<div dir="auto" class="left"><span class="org">Huawei Canada</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:hesham.moussa@huawei.com" class="email">hesham.moussa@huawei.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Arashmid Akhavain</span></div>
+<div dir="auto" class="left"><span class="org">Huawei Canada</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:arashmid.akhavain@huawei.com" class="email">arashmid.akhavain@huawei.com</a>
 </div>
 </address>
 </section>
