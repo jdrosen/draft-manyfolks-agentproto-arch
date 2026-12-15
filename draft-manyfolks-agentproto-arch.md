@@ -49,6 +49,16 @@ author:
     organization: Cisco
     email: suresh.krishnan@gmail.com
 
+  -
+    name: Hesham Moussa
+    organization: Huawei Canada
+    email: hesham.moussa@huawei.com
+
+  -
+    name: Arashmid Akhavain
+    organization: Huawei Canada
+    email: arashmid.akhavain@huawei.com
+
 normative:
 
 informative:
@@ -157,9 +167,6 @@ LLM Context:
 Agentic Dialog:
 : An association between two parties - a principal whose role is to provide input to, and receive output from, an agent - and the agent, which is running a process which has properties which are agentic in nature and result in the maintenance of LLM context. The agentic properties that are relevant here are (1) conversational continuity, and (2) driven by natural language in each direction. An agentic dialog is associated with the LLM context it builds. ACP doesn't define how the agent maintains the LLM context; it merely allows for the establishment of an agentic dialog and exchange of data which allows the agent to do so.
 
-Activity:
-: A logical undertaking in pursuit of an objective, potentially spanning multiple independently maintained agentic dialogs. An Activity is identified by an opaque, persistent Activity Identifier, independent of any individual ADID.
-
 Input:
 : Information provided by the principal, which is used to drive the operation of the agent. In simplest terms, this is the stuff that the principal types or speaks to the AI agent, e.g., "I want to book a trip to Maui" or "That sounds like a good idea but what is the weather like that time of year?".
 
@@ -220,8 +227,6 @@ Trust Boundary:
 Message:
 : A discrete unit of communication exchanged between the principal and agent
 
-Interaction Wave:
-: The dynamically evolving set of agentic dialogs associated with an Activity. Its constituent dialogs may have independent lifecycles, and no participant is assumed to know the wave's full extent. An interaction wave is descriptive and does not require a separate protocol object or identifier.
 
 
 
@@ -271,34 +276,6 @@ In this interaction pattern, two AI agents are running in different places. Perh
 
 This is the core interaction pattern for A2A {A2A}.
 
-## Multi-party Interaction {#multi-party}
-
-Multi-party interaction can be realized through a set of correlated
-pairwise ACP dialogs. In this approach, a participant maintains
-independent dialogs with other participants and correlates them locally.
-
-Alternatively, multi-party interaction may be realized through a shared
-multi-party dialog, in which participants share a common logical dialog
-identity. Participants can join or leave an existing dialog, obtain
-access to authorized dialog context, and exercise scoped management
-permissions, subject to applicable authorization policies.
-
-~~~
-ACP
-+----------------- Shared logical Dialog ----------------+
-|                             +---- ACP ---- agent 2     |
-| Principal --ACP-- agent 1 --+                          |
-|                             +---- ACP ----agent 3      |
-+--------------------------------------------------------+
-~~~
-{: #fig-multiparty-dialog title="Shared multi-party dialog"}
-
-A shared dialog does not imply direct communication between all
-participants or unrestricted visibility into the dialog context.
-Application interactions may still be mediated by one or more
-participants, independently of logical dialog membership.
-
-Support for shared multi-party dialogs is optional. Pairwise dialogs remain the baseline ACP interaction model, and correlated pairwise dialogs remain a valid means of realizing multi-party interaction. The additional mechanisms required to support shared multi-party dialogs, including membership management and the distribution of authorized dialog context, are left to protocol design.
 
 
 # Core Concept: Agentic Dialog
@@ -501,41 +478,6 @@ The dialog identifier should be a UUID, unique in space and time, and unguessabl
 
 The ADID provides a persistent reference to the agentic dialog and its associated Dialog Context instance. The Dialog Context, including its identity, correlation, and delegation metadata, is maintained independently of individual transport connections and server instances to support dialog continuity and recovery. The mechanisms for storing, locating, and recovering Dialog Context are implementation-specific. Knowledge of an ADID does not imply authorization to access or modify the associated Dialog Context.
 
-### Activities and Interaction Waves {#activity}
-
-The ADID-Delegation-Chain records the ancestry of delegated dialogs. Dialogs may also need to be correlated independently of delegation: across independently initiated roots, across parallel branches, and beyond the termination of the dialog that started the work. An Activity provides that correlation scope.
-
-An Activity is identified by an opaque, persistent Activity Identifier, independent of any individual ADID and established by the principal initiating the Activity. An Activity may span independently initiated dialogs that share no delegation ancestor and may continue beyond the termination of its originating dialogs. Conversely, dialogs sharing a delegation ancestor may contribute to different Activities. The Activity Identifier should be unique in space and time and unguessable.
-
-As an Activity progresses, its interaction wave may grow beyond the dialogs directly visible to its initiator. The wave may expand, branch, and converge, while its constituent dialogs are established, suspended, resumed, or terminated independently. A principal may initiate multiple concurrent Activities, each with its own wave. Waves may overlap in participating agents while remaining logically distinct.
-
-Activity correlation is local and selective. A participant may record, disclose, or withhold an Activity association, subject to authorization and disclosure policy. Different participants may hold partial and different views of the same wave. Neither a central orchestrator nor global visibility is required.
-
-~~~
-        D1 (A1, ADID 167)      D2 (A1, ADID 293)
-P1 <--------------------> X <--------------------> Y
-(A1 minted by P1)
- |
- |  D3 (A2)
- +<--------------------> X
- |
- |  D4 (A1)
- +----------------------------------------------> Z
-~~~
-
-In this example, D1 and D4 are independently initiated dialogs associated with Activity A1; D2 is delegated from D1; D3 contributes to Activity A2. D1 and D2 are the dialogs from the delegation example in {{delegation}}, with ADIDs 167 and 293. Agent X discloses A1 to Y only when permitted. Both Activities are initiated by P1 and involve the common agent X, but their waves evolve independently. The Activity Identifier is a stable correlation reference that does not require disclosing participant identities, delegation ancestry, or individual dialog lifecycles. Activity correlation identifies the common undertaking independently of the specific relationships between its associated dialogs. Ending the correlation for A1 does not terminate D1, D2, or D4, and does not affect D3.
-
-An Activity Identifier is a correlation reference, not an authorization token. Possession of it does not confer access to any dialog, authority over any participant, or visibility into other associated dialogs. Correlation does not make one dialog's context visible to another participant or principal. 
-
-Activity correlation is independent of individual dialog lifecycles. Termination of an associated dialog does not necessarily terminate the Activity. Similarly, ending an Activity does not, by itself, terminate its associated dialogs or revoke delegated authority. Activity-scoped management operations are subject to applicable authorization policies.
-
-Activity correlation, together with ACP dialog management, can support services such as:
-
-* Correlating distributed interactions within or across administrative domains without requiring a central orchestrator.
-* Providing a correlation scope for authorized operations, such as requesting termination of dialogs associated with an Activity, while preserving unrelated work where possible.
-* Correlating across administrative boundaries without disclosing delegation ancestry, subject to authorization and disclosure policy.
-
-The mechanisms for realizing these services are outside the scope of this section.
 
 ### Typed Dialog Relationships {#relationships}
 
@@ -565,6 +507,7 @@ Potential extension examples (asserted independently):
   aggregated-from: 167, 168
 ~~~
 The additional relationship types are illustrative and are not required for initial ACP interoperability.
+
 ### Lifecycle
 
 ACP needs to perform lifecycle management, covering:
@@ -616,18 +559,9 @@ ACP is required to carry more than the final output of the agent in each turn. I
 Agent execution may be interrupted by user/principal action, policy enforcement, higher-priority work, loss of authorization, or dependent-subtask failure. The protocol is required to define explicit application-layer cancellation and interruption signaling, rather than rely on connection teardown at transport protocol layer. Cancellation is required to identify the affected scope, including a single invocation, delegated subtree, or entire agentic dialog. Receiving agents are required to treat cancellation as idempotent and report whether execution stopped, had already completed, or could not be fully rolled back due to an irreversible action. In multi-hop deployments, interruption semantics are required to propagate predictably so that dependent subtasks do not continue after withdrawal of the parent task.
 
 
-## Authorization and Delegation
+## Delegation {#delegation}
 
-Authorization and Delegation determines whether a principal is permitted to
-act within an agentic dialog and on whose behalf. This sub-block does not define an
-authorization mechanism. It identifies the functions and the information that
-the Agent Communication Protocol needs to associate with a dialog so that
-existing authorization mechanisms can be applied at the points where they
-matter.
-
-ACP relies on objects defined by other standards to convey authorization and identities. In this way, it is extensible and modular to evolving work in this area in the OAuth working group.
-
-### Delegation {#delegation}
+Delegation is one of the two main ways that ACP can support complex topologies involving multiple AI Agents.
 
 Delegation is an act between participants, not a property of a
 transport connection. The architecture distinguishes three roles:
@@ -660,6 +594,48 @@ The ADID-Delegation-Chain represents a specific form of typed dialog correlation
 The constraints in {{intent-execution}} and {{delegation-chain}} apply: the
 authority passed at each hop is limited to the delegated task and is not
 broadened along the chain.
+
+## Multi-party Interaction {#multi-party}
+
+Multi-party Interactions are ones in which - like delegation - there are multiple participants. In delegation topologies, there is no sharing of LLM context between participants. In multi-party interactions however, there is sharing of context between participants. One can think of this like a "conference call" of sorts. Each participant is contributing input to an agent, and the agent is combining the inputs across each participant to generate a single shared LLM context. Similarly, as the LLM generates output, that output is distributed to each participant.
+
+A canonical example of a multiparty interaction is one in which two friends are discussing making a dining reservation by talking to a dining reservation agent. Each is accessing this agent through their own computer, each running their own user agent. Each of them are able to type input to the shared AI Agent. An interaction log might look something like this:
+
+~~~
+Alice: Are there any good Thai places open tomorrow?
+AI Agent: Yes, Kala Thai and Bangkok Bistro are both open.
+Bob: I don't like Bangkok Bistro.
+Alice: Me either.
+AI Agent: OK, shall I then book Kala Thai for two tomorrow?
+~~~
+
+This log would need to be visible to both Alice and Bob on their user agents.
+
+To support this, there needs to be a notion of a shared logical dialog:
+
+~~~
+
++--------- Shared logical Dialog ----------+
+|           +---- ACP ---- Principal 1     |
+| Agent 1 --+                              |
+|           +---- ACP ---- Principal 2     |
++------------------------------------------+
+~~~
+{: #fig-multiparty-dialog title="Shared multi-party dialog"}
+
+
+Participants share this common logical dialog
+identity. Participants can join or leave an existing shared logical dialog, obtain
+access to authorized dialog context, and exercise scoped management
+permissions, subject to applicable authorization policies.
+
+Each participant in the shared logical dialog would typically see all of the input from the other participants (e.g., in the example above, Alice as principal 1 would see Bob's input "I don't like Bangkok Bistro"). However, a shared dialog does not imply direct communication between all
+participants or unrestricted visibility into the dialog context. Agent 1 in the picture would act as mediator, deciding what information is seen by each of the two principals.
+
+Support for shared multi-party dialogs is optional. Pairwise dialogs remain the baseline ACP interaction model, and correlated pairwise dialogs remain a valid means of realizing multi-party interaction. The additional mechanisms required to support shared multi-party dialogs, including membership management and the distribution of authorized dialog context, are left to protocol design.
+
+OPEN ISSUE -  Do we want multi-party support? If we do, there are several different architectural approaches for it. One is - introduce the idea that an agentic dialog is foundationally multiparty, with two-party as a simplified sub-case. The alternative is to keep an agentic-dialog as two party, and introduce an additional protocol identifier - a "conference ID" - and associated primitives.
+
 
 ## Identity Management
 
@@ -737,7 +713,7 @@ Low-latency, loss-tolerant delivery:
 : Used for real-time audio, video, and high-frequency sensor or telemetry streams. The transport substrate is required to minimize latency for these streams and is not required to guarantee delivery or ordering.
 
 High-throughput reliable delivery:
-: Used for bulk transfer of large data between principal and agent. The transport substrate is required to support high-throughput reliable transfer with flow-control isolation from other traffic classes [OPEN ISSUE].
+: Used for bulk transfer of large data between principal and agent. The transport substrate is required to support high-throughput reliable transfer with flow-control isolation from other traffic classes (OPEN ISSUE).
 
 ## Message Exchange Patterns {#message-exchange}
 
@@ -785,8 +761,6 @@ QUIC and TLS 1.3 0-RTT data can be replayed by an attacker (Section 8 of {{RFC98
 The ADID is used to correlate together distinct agentic dialogs, when one of them triggers the next. This means entities which know the ADID could attempt to access dialog contexts they were not privy to. The Agent Communication Protocol is expected to analyze
 these risks and specify mitigations, such as limiting the scope and
 lifetime of dialog context identifiers.
-
-Persistent Activity Identifiers may enable correlation across independently maintained dialogs. Broad disclosure or reuse across unrelated undertakings may therefore introduce privacy risks. Activity Identifiers should be opaque, scoped to their associated undertaking, and selectively disclosed in accordance with applicable policies.
 
 Agent identity information is sensitive, particularly in multi-domain
 deployments. Persistent agent identifiers used across dialogs and domains
