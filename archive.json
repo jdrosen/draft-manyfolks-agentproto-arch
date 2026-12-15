@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T13:56:13.914567+00:00",
+  "timestamp": "2026-12-15T19:07:24.216089+00:00",
   "repo": "jdrosen/draft-manyfolks-agentproto-arch",
   "labels": [
     {
@@ -805,24 +805,26 @@
       "id": "PR_kwDOVH3jXs8AAAABU2etEw",
       "title": "Architectural extensions and clarifications for ACP",
       "url": "https://github.com/jdrosen/draft-manyfolks-agentproto-arch/pull/26",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "HeshamGmoussa",
-      "authorAssociation": "NONE",
+      "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "This PR proposes a set of complementary architectural additions and clarifications:\n\n- Clarify the relationship between tasks and agentic dialogs.\n\n- Clarify ADID semantics and Dialog Context persistence.\n\n- Generalize delegation-based correlation through typed dialog relationships.\n\n- Introduce Activities and Interaction Waves to support correlation independently of delegation ancestry.\n\n- Accommodate optional shared multi-party dialogs while preserving the existing pairwise interaction model.\n\nThese contributions build upon the existing architectural foundations without changing the baseline ACP interaction model or introducing additional mandatory protocol mechanisms for initial interoperability.\n\nThe proposed concepts are complementary but independently applicable, with their specific protocol realization left to protocol design.",
       "createdAt": "2026-12-07T15:13:54Z",
-      "updatedAt": "2026-12-09T15:24:22Z",
+      "updatedAt": "2026-12-15T18:18:25Z",
       "baseRepository": "jdrosen/draft-manyfolks-agentproto-arch",
       "baseRefName": "main",
       "baseRefOid": "5e50019dbacff09d61bb4458ac221f843ab3c38f",
       "headRepository": "HeshamGmoussa/draft-manyfolks-agentproto-arch",
       "headRefName": "architecture-extensions",
-      "headRefOid": "5e60ced713b1d0a446ce4f1ab61b7729f166cf88",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "2f199db8f36f4cf87361756245d9bf02c1c25895",
+      "closedAt": "2026-12-15T18:18:25Z",
+      "mergedAt": "2026-12-15T18:18:25Z",
+      "mergedBy": "jdrosen",
+      "mergeCommit": {
+        "oid": "c5ddbe1d1ca0ae93d9079324f49f748d1ad36bc1"
+      },
       "comments": [
         {
           "author": "zaheduzzaman",
@@ -832,7 +834,94 @@
           "updatedAt": "2026-12-09T08:23:05Z"
         }
       ],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOVH3jXs8AAAABeu5daQ",
+          "commit": {
+            "abbreviatedOid": "2f199db"
+          },
+          "author": "jdrosen",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-15T18:15:54Z",
+          "updatedAt": "2026-12-15T18:15:54Z",
+          "comments": [
+            {
+              "originalPosition": 32,
+              "body": "I'm going to keep this bit as a meta-data add-on to the delegation chain.",
+              "createdAt": "2026-12-15T18:15:54Z",
+              "updatedAt": "2026-12-15T18:15:54Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOVH3jXs8AAAABeu7VPw",
+          "commit": {
+            "abbreviatedOid": "2f199db"
+          },
+          "author": "jdrosen",
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "body": "I read through this - it MOSTLY deals with activities. Per our discussion, I am going to not pull this part in yet. More specifically, I'm going to just accept the whole PR and then remove the Activity bits for now. I will accept much of the rest. \n\nI do think more is needed on multi-party and I'm going to largely focus on some terminology clarification I think we need, esepcially given the other PR from Zahed",
+          "createdAt": "2026-12-15T18:17:51Z",
+          "updatedAt": "2026-12-15T18:17:51Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "id": "PR_kwDOVH3jXs8AAAABWzF74w",
+      "title": "Explains how multi-party is supported in the communication",
+      "url": "https://github.com/jdrosen/draft-manyfolks-agentproto-arch/pull/27",
+      "state": "OPEN",
+      "author": "zaheduzzaman",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-14T15:41:20Z",
+      "updatedAt": "2026-12-15T14:42:36Z",
+      "baseRepository": "jdrosen/draft-manyfolks-agentproto-arch",
+      "baseRefName": "main",
+      "baseRefOid": "5e50019dbacff09d61bb4458ac221f843ab3c38f",
+      "headRepository": "jdrosen/draft-manyfolks-agentproto-arch",
+      "headRefName": "zaheduzzaman-patch-3",
+      "headRefOid": "eacaadeaf8d43ffd19d61d7e1989339d246ce79d",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOVH3jXs8AAAABeq3gBQ",
+          "commit": {
+            "abbreviatedOid": "eacaade"
+          },
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-15T14:33:53Z",
+          "updatedAt": "2026-12-15T14:42:36Z",
+          "comments": [
+            {
+              "originalPosition": 4,
+              "body": "The section describes delegation over several two-party dialogs, not multi-party interaction. Multi-party can also mean several agents sharing one dialog, and the WG has not decided on that. Suggest changing the title to \"Delegation Across Multiple Dialogs\", removing \"logical multi-party behavior\", and adding an editor's note that multi-party is still under discussion.",
+              "createdAt": "2026-12-15T14:33:53Z",
+              "updatedAt": "2026-12-15T14:42:36Z"
+            },
+            {
+              "originalPosition": 8,
+              "body": "Merging or filtering views of dialog context\" conflicts with the definition of dialog context, which is 1:1 with a dialog and has an append-only log. ",
+              "createdAt": "2026-12-15T14:40:39Z",
+              "updatedAt": "2026-12-15T14:42:36Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
