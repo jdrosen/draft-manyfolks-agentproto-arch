@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-15T19:07:24.216089+00:00",
+  "timestamp": "2026-12-17T05:21:08.381577+00:00",
   "repo": "jdrosen/draft-manyfolks-agentproto-arch",
   "labels": [
     {
@@ -386,15 +386,15 @@
       "id": "I_kwDOVH3jXs8AAAABa2kWuA",
       "title": "Who creates the ADID",
       "url": "https://github.com/jdrosen/draft-manyfolks-agentproto-arch/issues/16",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "tireddy2",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Section 6.1.1 does not say whether the client or the server generates the ADID. Suggest stating that the participant initiating the dialog generates it, so the receiver can verify the creator against the authenticated identity of the sender.",
       "createdAt": "2026-10-29T09:44:16Z",
-      "updatedAt": "2026-10-29T13:29:33Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-16T13:49:02Z",
+      "closedAt": "2026-12-16T13:49:01Z",
       "comments": [
         {
           "author": "jdrosen",
@@ -402,6 +402,13 @@
           "body": "I disagree with this. The general rule of thumb is - the entity whcih owns the storage of the resource, needs to own generation of the identifier for the resource. In this case, it is the server which owns it, so the server needs to create it. ",
           "createdAt": "2026-10-29T13:29:32Z",
           "updatedAt": "2026-10-29T13:29:32Z"
+        },
+        {
+          "author": "zaheduzzaman",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Now it is written as Server hosting the contacted agent creates dialog ID.",
+          "createdAt": "2026-12-16T13:49:01Z",
+          "updatedAt": "2026-12-16T13:49:01Z"
         }
       ]
     },
@@ -633,9 +640,17 @@
       "labels": [],
       "body": "\u00a77.1 requires every agent to have a unique, stable identifier. \u00a711 says persistent identifiers across domains enable tracking and recommends pseudonymous or temporary ones. Suggest scoping \u00a77.1 to stable within a dialog and within the agent's own domain, with per-dialog identifiers across domains, like the per-dialog ADID in A-SIP.\n",
       "createdAt": "2026-11-16T21:23:57Z",
-      "updatedAt": "2026-11-16T21:23:57Z",
+      "updatedAt": "2026-12-16T13:50:10Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "zaheduzzaman",
+          "authorAssociation": "COLLABORATOR",
+          "body": "It should be per dialog ADID.",
+          "createdAt": "2026-12-16T13:50:10Z",
+          "updatedAt": "2026-12-16T13:50:10Z"
+        }
+      ]
     }
   ],
   "pulls": [
@@ -922,6 +937,34 @@
           ]
         }
       ]
+    },
+    {
+      "number": 28,
+      "id": "PR_kwDOVH3jXs8AAAABXLa8qQ",
+      "title": "Removed Activities from the merged PR. Brought in the multi-party con\u2026",
+      "url": "https://github.com/jdrosen/draft-manyfolks-agentproto-arch/pull/28",
+      "state": "MERGED",
+      "author": "jdrosen",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "\u2026tent but significantly edited, focusing on clarification on how it differs from delegation. Added an example, and marked support for it as an open issue, along with the two ways in which to architect it.",
+      "createdAt": "2026-12-15T19:07:58Z",
+      "updatedAt": "2026-12-15T19:08:15Z",
+      "baseRepository": "jdrosen/draft-manyfolks-agentproto-arch",
+      "baseRefName": "main",
+      "baseRefOid": "c5ddbe1d1ca0ae93d9079324f49f748d1ad36bc1",
+      "headRepository": "jdrosen/draft-manyfolks-agentproto-arch",
+      "headRefName": "edits-01",
+      "headRefOid": "7f5a8c58c23b0b463ed4077979ff92c62625dc92",
+      "closedAt": "2026-12-15T19:08:15Z",
+      "mergedAt": "2026-12-15T19:08:15Z",
+      "mergedBy": "jdrosen",
+      "mergeCommit": {
+        "oid": "ce07767196f2f66046ce94039dbe1e9e61cf9a97"
+      },
+      "comments": [],
+      "reviews": []
     }
   ]
 }
